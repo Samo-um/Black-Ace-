@@ -1,7 +1,269 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>♠️ BLACK ACE</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(circle at 50% 0%,#14532d 0%,#052e16 55%,#02150a 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}.header{text-align:center;margin:8px 0 10px}.header h1{font-size:26px;color:#facc15}.header p{font-size:11px;letter-spacing:3px;opacity:.8}.balance{display:flex;gap:8px;width:100%;max-width:420px}.bal{flex:1;background:#052e16;border:1px solid #facc15;border-radius:14px;padding:10px;text-align:center}.bal b{font-size:20px;color:#facc15}.bal button{margin-top:6px;background:#facc15;border:none;padding:7px 12px;border-radius:10px;font-weight:800;width:100%}.slot{margin-top:14px;background:#111827;border:3px solid #facc15;border-radius:20px;padding:14px;width:100%;max-width:420px}.reels{display:flex;gap:8px}.reel{flex:1;background:#fff;color:#111;border-radius:14px;height:90px;display:flex;align-items:center;justify-content:center;font-size:48px}.bet{margin:12px 0;display:flex;justify-content:center;gap:8px}.bet button{background:#1f2937;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:10px}.bet button.active{background:#facc15;color:#000;font-weight:800}.spin{width:100%;background:#facc15;color:#000;border:none;padding:15px;border-radius:14px;font-size:19px;font-weight:900}.msg{margin-top:10px;text-align:center;min-height:22px;color:#facc15;font-weight:700}</style></head>
-<body><div class="header"><h1>♠️ BLACK ACE</h1><p>SINCE 1976 • MACAU</p></div>
-<div class="balance"><div class="bal">БАЛАНС<br><b id="bal">100</b><br>фишек</div><div class="bal">ВЫИГРЫШ<br><b id="win">0</b><br><button onclick="topup()">💳 ПОПОЛНИТЬ ЗА ⭐</button></div></div>
-<div class="slot"><div class="reels"><div class="reel" id="r1">♠️</div><div class="reel" id="r2">♦️</div><div class="reel" id="r3">♣️</div></div><div class="bet"><button onclick="setBet(10,this)" class="active">10</button><button onclick="setBet(50,this)">50</button><button onclick="setBet(100,this)">100</button><button onclick="setBet(500,this)">500</button></div><button class="spin" onclick="spin()">🎰 SPIN</button><div class="msg" id="msg">Удачи, легенда!</div></div>
-<script>let bal=100,bet=10;let tg=window.Telegram?.WebApp;if(tg)tg.expand();const syms=['♠️','♥️','♦️','♣️','👑','💎','7️⃣','🍒'];function setBet(v,el){bet=v;document.querySelectorAll('.bet button').forEach(b=>b.classList.remove('active'));el.classList.add('active');}function topup(){if(tg)tg.close();else alert("Пополнение только за ⭐ Stars! Вернись в бот и нажми ПОПОЛНИТЬ");}function spin(){if(bal<bet){document.getElementById('msg').innerText="Нет фишек! Нажми ПОПОЛНИТЬ";return;}bal-=bet;let a=syms[Math.floor(Math.random()*syms.length)],b=syms[Math.floor(Math.random()*syms.length)],c=syms[Math.floor(Math.random()*syms.length)];document.getElementById('r1').innerText=a;document.getElementById('r2').innerText=b;document.getElementById('r3').innerText=c;let win=0,msg="";if(a===b&&b===c){win=bet*10;msg="🎉 ДЖЕКПОТ! x10";}else if(a===b||b===c||a===c){win=bet*3;msg="🔥 Победа! x3";}else{msg="😢 Мимо... крути еще!";}bal+=win;document.getElementById('bal').innerText=bal;document.getElementById('win').innerText=win;document.getElementById('msg').innerText=msg;}</script></body></html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>СЛОТ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0%,#3b0f6b 0%,#1a0533 45%,#0d021f 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:0 12px 90px;overflow-x:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 0}
+.top-left{display:flex;align-items:center;gap:8px}
+.back{font-size:16px;opacity:.9}
+.title{font-size:22px;font-weight:900;color:#ffb800;letter-spacing:1px;text-shadow:0 2px 0 #7a2e00}
+.top-right{display:flex;gap:8px;align-items:center}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:#2a1150;border:1px solid #ffffff22;display:flex;align-items:center;justify-content:center;font-size:16px}
+.bal-pill{background:#2a1150;border:1px solid #ffffff22;border-radius:20px;padding:7px 12px;font-weight:800;font-size:15px;display:flex;gap:4px;align-items:center}
+.bal-pill span{color:#ffb800}
+
+/* ЛЯГУШКА */
+.frog-wrap{position:relative;height:118px;margin-top:2px;text-align:center}
+.frog{font-size:92px;position:absolute;left:50%;transform:translateX(-50%);top:10px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5));animation:bounce 1.2s infinite alternate}
+@keyframes bounce{from{transform:translateX(-50%) translateY(0) rotate(-3deg)}to{transform:translateX(-50%) translateY(-8px) rotate(3deg)}}
+.bubble{position:absolute;left:58%;top:0;background:#fff;color:#000;font-size:12px;font-weight:700;padding:7px 10px;border-radius:14px;border-bottom-left-radius:2px;max-width:140px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.money{position:absolute;font-size:20px;animation:fall 2.5s infinite;opacity:0}
+@keyframes fall{0%{top:20px;opacity:0;transform:translateY(0) rotate(0)}20%{opacity:1}100%{top:130px;opacity:0;transform:translateY(20px) rotate(180deg)}}
+
+/* АВТОМАТ */
+.machine{position:relative;background:linear-gradient(180deg,#2d0a5e,#1a0538);border-radius:22px;padding:12px 10px 14px;border:1px solid #ffffff22;box-shadow:0 20px 40px rgba(0,0,0,.5), inset 0 1px 0 #ffffff33}
+.lights{display:flex;justify-content:space-between;padding:2px 8px 10px}
+.lights i{width:11px;height:11px;border-radius:50%;background:#ffb800;box-shadow:0 0 8px #ffb800;animation:blink 0.8s infinite alternate}
+.lights i:nth-child(even){animation-delay:.4s;background:#ff5ea8;box-shadow:0 0 8px #ff5ea8}
+@keyframes blink{from{opacity:1}to{opacity:.3}}
+.reels-box{background:linear-gradient(180deg,#3a1470,#1d0640);border:6px solid #0a0218;border-radius:14px;overflow:hidden;position:relative}
+.reels{display:flex}
+.reel{flex:1;height:190px;overflow:hidden;background:#f5f0e6;position:relative;border-right:3px solid #ddd}
+.reel:last-child{border:none}
+.strip{position:absolute;left:0;top:0;width:100%;transition:transform 0.1s}
+.cell{height:63.33px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;background:#f5f0e6;border-bottom:1px solid #e5dcc5}
+.cell b{font-size:13px;background:#2b2b2b;color:#fff;padding:3px 8px;border-radius:6px;letter-spacing:2px}
+.cell small{font-size:22px}
+.spinning .strip{filter:blur(1px)}
+.lever{position:absolute;right:-6px;top:60px;width:18px;height:80px;background:#ddd;border-radius:10px}
+.lever::after{content:"";position:absolute;top:-14px;left:-4px;width:26px;height:26px;background:#ff3b30;border-radius:50%;box-shadow:0 3px 0 #a00}
+.payline{position:absolute;left:0;right:0;top:50%;height:2px;background:#ff000055;transform:translateY(-50%);pointer-events:none;z-index:2}
+.win-flash{animation:winFlash .5s infinite alternate}
+@keyframes winFlash{from{box-shadow:0 0 0 #ffb800}to{box-shadow:0 0 25px #ffb800}}
+
+/* МОЖНО ВЫИГРАТЬ */
+.section-label{margin:16px 2px 8px;font-size:12px;letter-spacing:1px;opacity:.7;font-weight:700}
+.paytable{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pay-item{min-width:78px;background:#ffffff12;border:1px solid #ffffff1a;border-radius:12px;padding:8px 6px;text-align:center;flex-shrink:0}
+.pay-item .emoji{font-size:22px}
+.pay-item .mult{font-size:11px;opacity:.8;margin:2px 0}
+.pay-item .val{font-weight:900;color:#ffb800;font-size:13px}
+.pay-item.hot{background:#ffb800;color:#000}
+.pay-item.hot .val{color:#000}
+
+/* СТАВКИ */
+.bets{display:flex;gap:8px;overflow-x:auto;padding:12px 0 10px;scrollbar-width:none}
+.bet{flex-shrink:0;min-width:56px;height:36px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff22;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.bet.active{background:#ffb800;color:#000;box-shadow:0 0 14px #ffb80088}
+.bet span{font-size:12px}
+
+/* КНОПКИ */
+.controls{display:flex;gap:10px;align-items:center}
+.btn-auto{width:58px;height:58px;border-radius:16px;background:#2a1150;border:1px solid #ffffff22;color:#fff;font-weight:900;font-size:12px;cursor:pointer}
+.btn-spin{flex:1;height:58px;border:none;border-radius:16px;background:linear-gradient(180deg,#2ee66b,#0aa83f);color:#fff;font-size:19px;font-weight:900;letter-spacing:1px;box-shadow:0 6px 0 #066a28,0 10px 20px rgba(0,0,0,.4);cursor:pointer}
+.btn-spin:active{transform:translateY(4px);box-shadow:0 2px 0 #066a28}
+.btn-spin small{display:block;font-size:12px;font-weight:700;opacity:.9}
+.btn-speed{width:68px;height:58px;border-radius:16px;background:linear-gradient(180deg,#ffb800,#ff7a00);border:none;color:#000;font-weight:900;font-size:13px;line-height:1.1;cursor:pointer}
+.btn-speed.active{outline:3px solid #fff}
+.notice{background:linear-gradient(90deg,#ff3b30,#ff7a00);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;margin-top:12px}
+.notice button{background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:900;font-size:12px;cursor:pointer}
+
+/* НИЖНЕЕ МЕНЮ */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#0d021f;border-top:1px solid #ffffff1a;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.bottom div{text-align:center;font-size:11px;opacity:.7;position:relative}
+.bottom div.active{opacity:1;color:#ffb800}
+.bottom .ico{font-size:22px;display:block}
+.new-badge{position:absolute;top:-6px;right:-4px;background:#ff3b30;font-size:8px;padding:2px 5px;border-radius:8px;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-left"><span class="back">← Назад</span></div>
+  <div style="flex:1;text-align:left;padding-left:10px"><div class="title">СЛОТ</div></div>
+  <div class="top-right">
+    <div class="icon-btn">🔊</div>
+    <div class="icon-btn">?</div>
+    <div class="bal-pill">⭐ <span id="balance">29</span></div>
+  </div>
+</div>
+
+<div class="frog-wrap">
+  <div class="bubble" id="bubble">Крути ещё!</div>
+  <div class="frog">🐸</div>
+  <div class="money" style="left:58%">💵</div>
+  <div class="money" style="left:68%;animation-delay:.6s">💵</div>
+  <div class="money" style="left:48%;animation-delay:1.1s">💵</div>
+</div>
+
+<div class="machine" id="machine">
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="reels-box">
+    <div class="payline"></div>
+    <div class="reels">
+      <div class="reel"><div class="strip" id="strip1"></div></div>
+      <div class="reel"><div class="strip" id="strip2"></div></div>
+      <div class="reel"><div class="strip" id="strip3"></div></div>
+    </div>
+    <div class="lever"></div>
+  </div>
+</div>
+
+<div class="section-label">МОЖНО ВЫИГРАТЬ</div>
+<div class="paytable" id="paytable"></div>
+
+<div class="bets" id="bets"></div>
+
+<div class="controls">
+  <button class="btn-auto" id="autoBtn" onclick="toggleAuto()">АВТО</button>
+  <button class="btn-spin" id="spinBtn" onclick="spin()">КРУТИТЬ<small id="spinBet">10 ⭐</small></button>
+  <button class="btn-speed" id="speedBtn" onclick="toggleSpeed()">2x<br>SPEED</button>
+</div>
+
+<div class="notice" id="notice" style="display:none">
+  <span>Чтобы играть, пополни баланс минимум на 48 ⭐</span>
+  <button onclick="topup()">ПОПОЛНИТЬ</button>
+</div>
+
+<div class="bottom">
+  <div>🏠<br>Главная</div>
+  <div>⭐<br>Заработать</div>
+  <div class="active">🎰<br>Рулетка<span class="new-badge">NEW</span></div>
+  <div>💰<br>Магазин</div>
+  <div>🕘<br>История</div>
+</div>
+
+<script>
+let tg = window.Telegram?.WebApp; if(tg) tg.expand();
+let balance = 29;
+let bet = 10;
+let speed = 1;
+let spinning = false;
+let auto = false;
+let autoTimer = null;
+
+const bets = [10,20,30,50,100,200];
+const symbols = [
+  {id:'bar', html:'<b>BAR</b>', weight:1, pay:1200},
+  {id:'seven', html:'7️⃣', weight:2, pay:900},
+  {id:'diamond', html:'💎', weight:3, pay:700},
+  {id:'bell', html:'🔔', weight:4, pay:500},
+  {id:'grape', html:'🍇', weight:5, pay:400},
+  {id:'cherry', html:'🍒', weight:6, pay:300},
+  {id:'lemon', html:'🍋', weight:7, pay:200},
+  {id:'star', html:'⭐', weight:8, pay:150},
+];
+
+function cellHTML(s){ return `<div class="cell">${s.html}</div>`; }
+function buildStrip(el){
+  let html='';
+  for(let i=0;i<30;i++){ let s=symbols[Math.floor(Math.random()*symbols.length)]; html+=cellHTML(s); }
+  el.innerHTML=html;
+}
+function renderBets(){
+  document.getElementById('bets').innerHTML = bets.map(b=>`<div class="bet ${b===bet?'active':''}" onclick="setBet(${b})">${b} <span>⭐</span></div>`).join('');
+  document.getElementById('spinBet').innerText = bet+' ⭐';
+}
+function renderPay(){
+  document.getElementById('paytable').innerHTML = symbols.map((s,i)=>{
+    let val = Math.round(s.pay * bet / 100);
+    return `<div class="pay-item ${i<2?'hot':''}"><div class="emoji">${s.html}</div><div class="mult">x${s.weight*12}</div><div class="val">⭐ ${val.toLocaleString('ru-RU')}</div></div>`;
+  }).join('');
+}
+function setBet(v){ bet=v; renderBets(); renderPay(); }
+function toggleSpeed(){ speed = speed===1?2:1; document.getElementById('speedBtn').classList.toggle('active', speed===2); }
+function toggleAuto(){
+  auto=!auto;
+  document.getElementById('autoBtn').style.background = auto ? '#ffb800' : '#2a1150';
+  document.getElementById('autoBtn').style.color = auto ? '#000' : '#fff';
+  if(auto) autoTimer=setInterval(()=>{ if(!spinning) spin(); }, 2500);
+  else clearInterval(autoTimer);
+}
+function topup(){ if(tg) tg.close(); else alert('Вернись в бот и нажми ПОПОЛНИТЬ'); }
+function say(t){ document.getElementById('bubble').innerText=t; }
+
+const phrases = ["Крути ещё!","Выключи это!","Е, что происходит?","Давай, давай!","Сейчас выпадет!","Ооо, почти!"];
+
+function spin(){
+  if(spinning) return;
+  if(balance < bet){
+    document.getElementById('notice').style.display='flex';
+    say("Пополни баланс!");
+    return;
+  }
+  document.getElementById('notice').style.display='none';
+  balance -= bet;
+  document.getElementById('balance').innerText = balance;
+  spinning = true;
+  document.getElementById('machine').classList.add('spinning');
+  say(phrases[Math.floor(Math.random()*phrases.length)]);
+
+  let results = [];
+  // шанс выигрыша ~30%
+  let isWin = Math.random() < 0.32;
+  if(isWin){
+    let winSym = symbols[Math.floor(Math.random()*symbols.length)];
+    // 2 или 3 одинаковых
+    if(Math.random()<0.4){ results=[winSym,winSym,winSym]; }
+    else { let other=symbols[Math.floor(Math.random()*symbols.length)]; results=[winSym,winSym,other]; }
+  } else {
+    results=[symbols[Math.floor(Math.random()*symbols.length)],symbols[Math.floor(Math.random()*symbols.length)],symbols[Math.floor(Math.random()*symbols.length)]];
+    if(results[0].id===results[1].id && results[1].id===results[2].id) results[2]=symbols[(symbols.indexOf(results[2])+1)%symbols.length];
+  }
+
+  [1,2,3].forEach((n,idx)=>{
+    let strip=document.getElementById('strip'+n);
+    buildStrip(strip);
+    // вставляем финальный символ в конец ленты
+    strip.innerHTML += cellHTML(results[idx]) + cellHTML(symbols[Math.floor(Math.random()*symbols.length)]) + cellHTML(symbols[Math.floor(Math.random()*symbols.length)]);
+    let totalHeight = strip.children.length * 63.33;
+    let target = totalHeight - 63.33*3 - 63.33;
+    strip.style.transition='none';
+    strip.style.transform='translateY(0px)';
+    requestAnimationFrame(()=>{
+      let duration = (1400 + idx*700) / speed;
+      strip.style.transition=`transform ${duration}ms cubic-bezier(0.15,0.85,0.25,1)`;
+      strip.style.transform=`translateY(${-target}px)`;
+      setTimeout(()=>{
+        if(idx===2) finish(results);
+      }, duration+50);
+    });
+  });
+}
+
+function finish(results){
+  spinning=false;
+  document.getElementById('machine').classList.remove('spinning');
+  let win=0;
+  if(results[0].id===results[1].id && results[1].id===results[2].id){
+    win = bet * 12; say("ДЖЕКПОТ!!! 🔥");
+    document.getElementById('machine').classList.add('win-flash');
+    setTimeout(()=>document.getElementById('machine').classList.remove('win-flash'),1500);
+  } else if(results[0].id===results[1].id || results[1].id===results[2].id || results[0].id===results[2].id){
+    win = bet * 3; say("Победа! Красава!");
+  } else {
+    say("Мимо... Крути ещё!");
+  }
+  if(win>0){
+    balance += win;
+    document.getElementById('balance').innerText = balance;
+  }
+  if(balance < 48) document.getElementById('notice').style.display='flex';
+}
+
+renderBets(); renderPay();
+[1,2,3].forEach(n=>{
+  let strip=document.getElementById('strip'+n);
+  // стартовые символы как на видео: лимон / виноград / вишня
+  let start = [symbols[6], symbols[4], symbols[5]][n-1];
+  strip.innerHTML = cellHTML(symbols[0]) + cellHTML(start) + cellHTML(symbols[7]);
+  strip.style.transform='translateY(-63.33px)';
+});
+</script>
+</body>
+  </html>
