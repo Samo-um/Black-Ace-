@@ -6,7 +6,7 @@
 <title>СЛОТ - BLACK ACE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032b 60%,#070114 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:0 12px 20px;overflow-x:hidden;perspective:1000px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 0}
 .title{font-size:26px;font-weight:900;color:#ffb800;letter-spacing:2px;text-shadow:0 3px 0 #7a2e00,0 6px 15px rgba(0,0,0,.6)}
@@ -14,33 +14,33 @@ body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032
 .icon-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(0,0,0,.5);cursor:pointer}
 .bal-pill{background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffb80088;border-radius:20px;padding:8px 14px;font-weight:900;font-size:16px;display:flex;gap:5px;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .bal-pill span{color:#ffb800}
-
-/* ЛЯГУШКА 3D */
 .frog-wrap{position:relative;height:125px;margin-top:2px;text-align:center}
-.frog{font-size:98px;position:absolute;left:50%;top:12px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6));animation:bounce 0.9s infinite alternate}
+.frog{font-size:98px;position:absolute;left:50%;top:12px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6));animation:bounce .9s infinite alternate}
 @keyframes bounce{from{transform:translateX(-50%) translateY(0) rotate(-4deg) scale(1)}to{transform:translateX(-50%) translateY(-10px) rotate(4deg) scale(1.05)}}
 .bubble{position:absolute;left:59%;top:2px;background:#fff;color:#000;font-size:13px;font-weight:800;padding:8px 11px;border-radius:14px;border-bottom-left-radius:2px;max-width:150px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .money{position:absolute;font-size:22px;animation:fall 2.2s infinite;opacity:0}
 @keyframes fall{0%{top:20px;opacity:0;transform:translateY(0) rotate(0)}20%{opacity:1}100%{top:135px;opacity:0;transform:translateY(20px) rotate(200deg)}}
-
-/* АВТОМАТ УЛЬТРА 3D */
 .machine{position:relative;margin-top:4px;background:linear-gradient(180deg,#4a1a8a 0%,#2d0a5e 40%,#1a0538 100%);border-radius:28px;padding:14px 12px 16px;border:2px solid #ffb80044;box-shadow:0 25px 50px rgba(0,0,0,.7),0 5px 0 #0a0218,inset 0 2px 0 #ffffff44,inset 0 -10px 20px rgba(0,0,0,.4);transform:rotateX(4deg)}
 .lights{display:flex;justify-content:space-between;padding:2px 10px 12px}
 .lights i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffb800 40%,#ff7a00);box-shadow:0 0 12px #ffb800,0 2px 2px rgba(0,0,0,.5);animation:blink .7s infinite alternate}
 .lights i:nth-child(even){background:radial-gradient(circle at 30% 30%,#fff,#ff5ea8 40%,#c4005a);box-shadow:0 0 12px #ff5ea8;animation-delay:.35s}
 @keyframes blink{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.8)}}
-.reels-box{background:linear-gradient(180deg,#0a0218,#2a0a5e);border:7px solid #0a0218;border-radius:18px;overflow:hidden;position:relative;box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #ffb80055}
+.reels-box{background:linear-gradient(180deg,#0a0218,#2a0a5e);border:7px solid #0a0218;border-radius:18px;overflow:hidden;position:relative;box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #ffb80055;margin-right:28px}
 .reels{display:flex;gap:4px;padding:4px}
 .reel{flex:1;height:210px;overflow:hidden;background:linear-gradient(180deg,#fff8e0,#f5f0e6 20%,#fff 50%,#e8dfc5 100%);position:relative;border-radius:10px;box-shadow:inset 0 10px 15px rgba(0,0,0,.35),inset 0 -10px 15px rgba(0,0,0,.35),0 4px 8px rgba(0,0,0,.4)}
 .strip{position:absolute;left:0;top:0;width:100%;will-change:transform}
 .cell{height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;background:transparent;border-bottom:1px solid #00000010;text-shadow:0 2px 0 #00000022}
 .cell b{font-size:14px;background:linear-gradient(180deg,#3a3a3a,#111);color:#fff;padding:4px 9px;border-radius:7px;letter-spacing:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 .payline{position:absolute;left:0;right:0;top:50%;height:3px;background:linear-gradient(90deg,transparent,#ff0000,#ff0000,transparent);transform:translateY(-50%);pointer-events:none;z-index:5;box-shadow:0 0 10px #ff0000}
-.lever{position:absolute;right:-2px;top:70px;width:20px;height:90px;background:linear-gradient(90deg,#999,#ddd,#999);border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,.5)}
-.lever::after{content:"";position:absolute;top:-16px;left:-5px;width:30px;height:30px;background:radial-gradient(circle at 30% 30%,#ff8a80,#ff3b30 60%,#a00);border-radius:50%;box-shadow:0 4px 0 #700,0 6px 12px rgba(0,0,0,.5)}
 .win-flash{animation:winFlash .4s infinite alternate}
 @keyframes winFlash{from{box-shadow:0 0 0 #ffb800}to{box-shadow:0 0 35px #ffb800,0 0 60px #ff7a00}}
-
+.lever-zone{position:absolute;right:0;top:50px;bottom:30px;width:38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:10;touch-action:none;cursor:grab}
+.lever-track{width:10px;height:130px;background:linear-gradient(180deg,#1a0538,#0a0218);border-radius:8px;border:1px solid #ffffff22;box-shadow:inset 0 2px 6px rgba(0,0,0,.8);position:relative}
+.lever-arm{position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.lever-ball{width:34px;height:34px;background:radial-gradient(circle at 30% 30%,#ff8a80,#ff3b30 55%,#a00);border-radius:50%;box-shadow:0 5px 0 #700,0 8px 16px rgba(0,0,0,.6),inset 0 2px 3px #ffffff88;border:2px solid #ffffff33;touch-action:none}
+.lever-stick{width:9px;height:78px;background:linear-gradient(90deg,#888,#eee,#888);border-radius:5px;margin-top:-2px;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.lever-hint{font-size:9px;font-weight:900;color:#ffb800;text-align:center;margin-top:6px;line-height:1.1;text-shadow:0 1px 2px #000}
+.lever-zone.pulling{cursor:grabbing}
 .section-label{margin:18px 2px 8px;font-size:12px;letter-spacing:1.5px;opacity:.7;font-weight:800}
 .paytable{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .pay-item{min-width:84px;background:linear-gradient(180deg,#ffffff1f,#ffffff0a);border:1px solid #ffffff22;border-radius:14px;padding:9px 6px;text-align:center;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.3)}
@@ -49,32 +49,29 @@ body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032
 .pay-item .val{font-weight:900;color:#ffb800;font-size:13px}
 .pay-item.jackpot{background:linear-gradient(180deg,#ffb800,#ff7a00);color:#000;border-color:#fff;box-shadow:0 0 18px #ffb80088}
 .pay-item.jackpot .val{color:#000}
-
 .bets{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none}
 .bet{flex-shrink:0;min-width:60px;height:38px;border-radius:22px;background:linear-gradient(180deg,#ffffff22,#ffffff0a);border:1px solid #ffffff33;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.3)}
 .bet.active{background:linear-gradient(180deg,#ffd700,#ffb800);color:#000;box-shadow:0 0 16px #ffb80099;transform:scale(1.05)}
 .bet span{font-size:12px}
-
-.controls{display:flex;gap:10px;align-items:center;margin-top:2px}
-.btn-auto{width:62px;height:62px;border-radius:18px;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;color:#fff;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 6px 0 #0a0218,0 8px 14px rgba(0,0,0,.4)}
+.controls{display:flex;gap:10px;align-items:center;margin-top:2px;position:relative;z-index:20}
+.btn-auto{width:62px;height:62px;border-radius:18px;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;color:#fff;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 6px 0 #0a0218,0 8px 14px rgba(0,0,0,.4);touch-action:manipulation}
 .btn-auto.on{background:linear-gradient(180deg,#ffb800,#ff7a00);color:#000;box-shadow:0 0 18px #ffb800}
 .btn-auto:active{transform:translateY(4px)}
-.btn-spin{flex:1;height:62px;border:none;border-radius:18px;background:linear-gradient(180deg,#3aff7a,#00c853 50%,#009624);color:#fff;font-size:21px;font-weight:900;letter-spacing:1.5px;box-shadow:0 7px 0 #005a14,0 12px 22px rgba(0,0,0,.5),inset 0 2px 0 #ffffff88;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.btn-spin{flex:1;height:62px;border:none;border-radius:18px;background:linear-gradient(180deg,#3aff7a,#00c853 50%,#009624);color:#fff;font-size:21px;font-weight:900;letter-spacing:1.5px;box-shadow:0 7px 0 #005a14,0 12px 22px rgba(0,0,0,.5),inset 0 2px 0 #ffffff88;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.3);touch-action:manipulation}
 .btn-spin:active{transform:translateY(5px);box-shadow:0 2px 0 #005a14}
 .btn-spin small{display:block;font-size:12px;font-weight:700;opacity:.95}
-.btn-speed{width:72px;height:62px;border-radius:18px;background:linear-gradient(180deg,#ffd700,#ff7a00);border:none;color:#000;font-weight:900;font-size:14px;line-height:1.15;cursor:pointer;box-shadow:0 6px 0 #8a4a00,0 8px 14px rgba(0,0,0,.4)}
+.btn-speed{width:72px;height:62px;border-radius:18px;background:linear-gradient(180deg,#ffd700,#ff7a00);border:none;color:#000;font-weight:900;font-size:14px;line-height:1.15;cursor:pointer;box-shadow:0 6px 0 #8a4a00,0 8px 14px rgba(0,0,0,.4);touch-action:manipulation}
 .btn-speed.on{outline:3px solid #fff;box-shadow:0 0 18px #ffb800}
 .btn-speed:active{transform:translateY(4px)}
-
 .notice{background:linear-gradient(90deg,#ff3b30,#ff7a00);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:800;margin-top:14px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .notice button{background:#fff;border:none;padding:9px 15px;border-radius:22px;font-weight:900;font-size:12px;cursor:pointer}
-
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
 .modal-box{background:linear-gradient(180deg,#2a0a5e,#12032b);border:1px solid #ffb80088;border-radius:20px;padding:22px;text-align:center;max-width:320px;box-shadow:0 20px 50px rgba(0,0,0,.8)}
 .modal-box h2{color:#ffb800;font-size:20px;margin-bottom:8px}
 .modal-box p{font-size:14px;opacity:.9;line-height:1.5}
 .modal-box button{margin-top:14px;background:#ffb800;border:none;padding:11px 22px;border-radius:14px;font-weight:900;font-size:15px;width:100%;cursor:pointer}
 .sound-toggle{font-size:12px;opacity:.7;margin-top:10px;text-align:center;cursor:pointer}
+.hint{font-size:11px;text-align:center;opacity:.6;margin-top:8px}
 </style>
 </head>
 <body>
@@ -89,7 +86,7 @@ body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032
 </div>
 
 <div class="frog-wrap">
-  <div class="bubble" id="bubble">Крути ещё!</div>
+  <div class="bubble" id="bubble">Тяни рычаг!</div>
   <div class="frog">🐸</div>
   <div class="money" style="left:58%">💵</div>
   <div class="money" style="left:68%;animation-delay:.6s">💵</div>
@@ -105,9 +102,18 @@ body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032
       <div class="reel"><div class="strip" id="strip2"></div></div>
       <div class="reel"><div class="strip" id="strip3"></div></div>
     </div>
-    <div class="lever" id="lever"></div>
+  </div>
+  <div class="lever-zone" id="leverZone">
+    <div class="lever-track">
+      <div class="lever-arm" id="leverArm">
+        <div class="lever-ball" id="leverBall"></div>
+        <div class="lever-stick"></div>
+      </div>
+    </div>
+    <div class="lever-hint">ТЯНИ<br>ВНИЗ 👇</div>
   </div>
 </div>
+<div class="hint">👉 Тяни рычаг вниз — или жми КРУТИТЬ / АВТО / 2x SPEED</div>
 
 <div class="section-label">МОЖНО ВЫИГРАТЬ — ТОЛЬКО 777 !</div>
 <div class="paytable">
@@ -121,9 +127,9 @@ body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032
 <div class="bets" id="bets"></div>
 
 <div class="controls">
-  <button class="btn-auto" id="autoBtn" onclick="toggleAuto()">АВТО</button>
-  <button class="btn-spin" id="spinBtn" onclick="spin()">КРУТИТЬ<small id="spinBet">10 ⭐</small></button>
-  <button class="btn-speed" id="speedBtn" onclick="toggleSpeed()">2x<br>SPEED</button>
+  <button class="btn-auto" id="autoBtn">АВТО</button>
+  <button class="btn-spin" id="spinBtn">КРУТИТЬ<small id="spinBet">10 ⭐</small></button>
+  <button class="btn-speed" id="speedBtn">2x<br>SPEED</button>
 </div>
 
 <div class="notice" id="notice" style="display:none">
@@ -150,8 +156,6 @@ let spinning = false;
 let auto = false;
 let autoTimer = null;
 let soundOn = true;
-
-// ===== ЗВУК - WebAudio, без файлов =====
 let audioCtx = null;
 function ensureAudio(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); }
 function beep(freq, dur, type='square', vol=0.12, delay=0){
@@ -163,16 +167,10 @@ function beep(freq, dur, type='square', vol=0.12, delay=0){
   o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
 }
 function sndClick(){ beep(800, 0.08, 'square', 0.1); }
-function sndSpin(){
-  if(!soundOn) return;
-  for(let i=0;i<12;i++) beep(200+i*40, 0.06, 'sawtooth', 0.06, i*0.09/speed);
-}
+function sndPull(){ if(!soundOn) return; for(let i=0;i<6;i++) beep(150+i*30, 0.07, 'sawtooth', 0.07, i*0.04); }
+function sndSpin(){ if(!soundOn) return; for(let i=0;i<12;i++) beep(200+i*40, 0.06, 'sawtooth', 0.06, i*0.09/speed); }
 function sndStop(){ beep(500,0.12,'square',0.12); setTimeout(()=>beep(700,0.12,'square',0.12),80); }
-function sndWin(){
-  if(!soundOn) return;
-  [523,659,784,1046,1318].forEach((f,i)=>beep(f,0.25,'square',0.12,i*0.12));
-  setTimeout(()=>beep(1568,0.5,'square',0.15),600);
-}
+function sndWin(){ if(!soundOn) return; [523,659,784,1046,1318].forEach((f,i)=>beep(f,0.25,'square',0.12,i*0.12)); setTimeout(()=>beep(1568,0.5,'square',0.15),600); }
 function sndLose(){ beep(300,0.2,'sawtooth',0.08); setTimeout(()=>beep(200,0.3,'sawtooth',0.08),150); }
 function toggleSound(){
   soundOn=!soundOn;
@@ -180,7 +178,6 @@ function toggleSound(){
   document.querySelector('.sound-toggle').innerText = soundOn ? '🔊 Звук: ВКЛ — нажми чтобы выключить' : '🔇 Звук: ВЫКЛ — нажми чтобы включить';
   if(soundOn) sndClick();
 }
-// включаем звук при первом касании
 document.addEventListener('touchstart', ensureAudio, {once:true});
 document.addEventListener('click', ensureAudio, {once:true});
 
@@ -195,7 +192,6 @@ const symbols = [
   {id:'lemon', html:'🍋'},
   {id:'star', html:'⭐'},
 ];
-
 function cellHTML(s){ return `<div class="cell">${s.html}</div>`; }
 function buildStrip(el){
   let html='';
@@ -208,19 +204,85 @@ function renderBets(){
   document.getElementById('jackpotVal').innerText = '⭐ ' + (bet*50);
 }
 function setBet(v){ sndClick(); bet=v; renderBets(); }
-function toggleSpeed(){ sndClick(); speed = speed===1?2:1; document.getElementById('speedBtn').classList.toggle('on', speed===2); }
+function toggleSpeed(){
+  sndClick();
+  speed = speed===1?2:1;
+  let b = document.getElementById('speedBtn');
+  b.classList.toggle('on', speed===2);
+  b.innerHTML = speed===2 ? '2x<br>ВКЛ ✅' : '2x<br>SPEED';
+  say(speed===2 ? 'Скорость x2!' : 'Скорость обычная');
+}
 function toggleAuto(){
-  sndClick(); auto=!auto;
-  document.getElementById('autoBtn').classList.toggle('on', auto);
-  document.getElementById('autoBtn').innerText = auto ? 'СТОП' : 'АВТО';
-  if(auto){ autoTimer=setInterval(()=>{ if(!spinning) spin(); }, 500); }
-  else { clearInterval(autoTimer); }
+  sndClick();
+  auto=!auto;
+  let b = document.getElementById('autoBtn');
+  b.classList.toggle('on', auto);
+  b.innerText = auto ? 'СТОП' : 'АВТО';
+  if(auto){
+    say('Авто ВКЛ! Само крутит!');
+    autoTimer=setInterval(()=>{ if(!spinning) spin(); }, 600);
+  } else {
+    clearInterval(autoTimer);
+    say('Авто ВЫКЛ');
+  }
 }
 function showTopup(){ sndClick(); document.getElementById('modalBal').innerText = balance+' ⭐'; document.getElementById('topupModal').style.display='flex'; }
 function closeTopup(){ sndClick(); document.getElementById('topupModal').style.display='none'; }
 function say(t){ document.getElementById('bubble').innerText=t; }
+const phrases = ["Крути ещё!","Тяни рычаг!","Дерните мое плечо!","Е, что происходит?","Давай 777!","Сейчас будет 777!"];
 
-const phrases = ["Крути ещё!","Выключи это!","Е, что происходит?","Давай 777!","Сейчас будет 777!","Ооо, почти 777!"];
+// --- ПРИВЯЗКА КНОПОК - 100% РАБОТАЮТ ---
+document.getElementById('spinBtn').addEventListener('click', ()=>{ spin(); });
+document.getElementById('autoBtn').addEventListener('click', ()=>{ toggleAuto(); });
+document.getElementById('speedBtn').addEventListener('click', ()=>{ toggleSpeed(); });
+// для телефона - touch тоже
+document.getElementById('spinBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); spin(); }, {passive:false});
+document.getElementById('autoBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); toggleAuto(); }, {passive:false});
+document.getElementById('speedBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); toggleSpeed(); }, {passive:false});
+
+// ===== РЫЧАГ =====
+let leverDragging = false;
+let leverStartY = 0;
+let leverPulled = 0;
+let leverArm = document.getElementById('leverArm');
+let leverZone = document.getElementById('leverZone');
+function leverStart(e){
+  if(spinning) return;
+  ensureAudio();
+  leverDragging = true;
+  leverStartY = e.touches ? e.touches[0].clientY : e.clientY;
+  leverZone.classList.add('pulling');
+  sndPull();
+}
+function leverMove(e){
+  if(!leverDragging) return;
+  e.preventDefault();
+  let y = e.touches ? e.touches[0].clientY : e.clientY;
+  let dy = y - leverStartY;
+  if(dy < 0) dy = 0;
+  if(dy > 95) dy = 95;
+  leverPulled = dy;
+  leverArm.style.transition = 'none';
+  leverArm.style.transform = `translateX(-50%) translateY(${dy}px)`;
+}
+function leverEnd(){
+  if(!leverDragging) return;
+  leverDragging = false;
+  leverZone.classList.remove('pulling');
+  leverArm.style.transition = 'transform 0.25s cubic-bezier(0.2,1.5,0.4,1)';
+  leverArm.style.transform = 'translateX(-50%) translateY(0px)';
+  if(leverPulled > 45){
+    say("Поехали!!");
+    setTimeout(()=>spin(), 180);
+  }
+  leverPulled = 0;
+}
+leverZone.addEventListener('touchstart', leverStart, {passive:true});
+leverZone.addEventListener('touchmove', leverMove, {passive:false});
+leverZone.addEventListener('touchend', leverEnd);
+leverZone.addEventListener('mousedown', leverStart);
+window.addEventListener('mousemove', leverMove);
+window.addEventListener('mouseup', leverEnd);
 
 function spin(){
   if(spinning) return;
@@ -237,21 +299,18 @@ function spin(){
   spinning = true;
   sndSpin();
   say(phrases[Math.floor(Math.random()*phrases.length)]);
-  document.getElementById('lever').style.transform='translateY(10px)';
-  setTimeout(()=>document.getElementById('lever').style.transform='translateY(0)',200);
-
+  leverArm.style.transition = 'transform 0.2s';
+  leverArm.style.transform = 'translateX(-50%) translateY(70px)';
+  setTimeout(()=>{ leverArm.style.transition='transform 0.35s cubic-bezier(0.2,1.5,0.4,1)'; leverArm.style.transform='translateX(-50%) translateY(0px)'; }, 220);
   let results = [];
-  // 777 выпадает с шансом ~12%, остальное - рандом
   if(Math.random() < 0.12){
     results = [symbols[0], symbols[0], symbols[0]];
   } else {
     results = [symbols[Math.floor(Math.random()*symbols.length)], symbols[Math.floor(Math.random()*symbols.length)], symbols[Math.floor(Math.random()*symbols.length)]];
-    // если случайно выпало 777 - убираем, чтобы не было часто
     if(results[0].id==='seven' && results[1].id==='seven' && results[2].id==='seven'){
       results[2] = symbols[Math.floor(Math.random()*symbols.length)+1];
     }
   }
-
   [1,2,3].forEach((n,idx)=>{
     let strip=document.getElementById('strip'+n);
     buildStrip(strip);
@@ -268,7 +327,6 @@ function spin(){
     });
   });
 }
-
 function finish(results){
   spinning=false;
   let is777 = results[0].id==='seven' && results[1].id==='seven' && results[2].id==='seven';
@@ -290,7 +348,6 @@ function finish(results){
   }
   if(balance < 48) document.getElementById('notice').style.display='flex';
 }
-
 renderBets();
 [1,2,3].forEach(n=>{
   let strip=document.getElementById('strip'+n);
