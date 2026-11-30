@@ -7,71 +7,91 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
-body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032b 60%,#070114 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:0 12px 20px;overflow-x:hidden;perspective:1000px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 0}
-.title{font-size:26px;font-weight:900;color:#ffb800;letter-spacing:2px;text-shadow:0 3px 0 #7a2e00,0 6px 15px rgba(0,0,0,.6)}
+body{background:radial-gradient(circle at 50% -10%,#6b1fd0 0%,#3a0a80 25%,#1a0538 55%,#070114 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:0 12px 20px;overflow-x:hidden;perspective:1200px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,184,0,.15),transparent 40%),radial-gradient(circle at 80% 10%,rgba(255,94,168,.15),transparent 40%);pointer-events:none;z-index:0}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 2px 0}
+.title{font-size:26px;font-weight:900;color:#ffb800;letter-spacing:2px;text-shadow:0 3px 0 #7a2e00,0 0 20px #ffb80088,0 6px 15px rgba(0,0,0,.6)}
 .top-right{display:flex;gap:8px;align-items:center}
-.icon-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(0,0,0,.5);cursor:pointer}
-.bal-pill{background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffb80088;border-radius:20px;padding:8px 14px;font-weight:900;font-size:16px;display:flex;gap:5px;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.bal-pill span{color:#ffb800}
-.frog-wrap{position:relative;height:125px;margin-top:2px;text-align:center}
-.frog{font-size:98px;position:absolute;left:50%;top:12px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6));animation:bounce .9s infinite alternate}
-@keyframes bounce{from{transform:translateX(-50%) translateY(0) rotate(-4deg) scale(1)}to{transform:translateX(-50%) translateY(-10px) rotate(4deg) scale(1.05)}}
-.bubble{position:absolute;left:59%;top:2px;background:#fff;color:#000;font-size:13px;font-weight:800;padding:8px 11px;border-radius:14px;border-bottom-left-radius:2px;max-width:150px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-.money{position:absolute;font-size:22px;animation:fall 2.2s infinite;opacity:0}
-@keyframes fall{0%{top:20px;opacity:0;transform:translateY(0) rotate(0)}20%{opacity:1}100%{top:135px;opacity:0;transform:translateY(20px) rotate(200deg)}}
-.machine{position:relative;margin-top:4px;background:linear-gradient(180deg,#4a1a8a 0%,#2d0a5e 40%,#1a0538 100%);border-radius:28px;padding:14px 12px 16px;border:2px solid #ffb80044;box-shadow:0 25px 50px rgba(0,0,0,.7),0 5px 0 #0a0218,inset 0 2px 0 #ffffff44,inset 0 -10px 20px rgba(0,0,0,.4);transform:rotateX(4deg)}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 #ffffff44;cursor:pointer}
+.bal-pill{background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffb80088;border-radius:20px;padding:8px 14px;font-weight:900;font-size:16px;display:flex;gap:5px;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 15px #ffb80033}
+.bal-pill span{color:#ffb800;text-shadow:0 0 10px #ffb800}
+
+/* ===== ЛЯГУШКА СИДИТ НА АВТОМАТЕ ===== */
+.stage{position:relative;z-index:2;margin-top:8px;padding-top:78px}
+.frog-on-machine{position:absolute;top:0;left:0;right:0;height:110px;z-index:10;pointer-events:none;display:flex;justify-content:center}
+.frog-body{position:relative;width:210px;height:110px;transform-style:preserve-3d;animation:frogIdle 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 15px 12px rgba(0,0,0,.55))}
+@keyframes frogIdle{from{transform:translateY(0) rotate(-1.5deg) scale(1)}to{transform:translateY(-6px) rotate(1.5deg) scale(1.02)}}
+.frog-face{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:78px;line-height:1;z-index:3;text-shadow:0 6px 0 rgba(0,0,0,.2)}
+.frog-eyes{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;gap:28px;z-index:4}
+.eye{width:22px;height:22px;background:#fff;border-radius:50%;border:2px solid #0a0218;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.eye i{width:9px;height:9px;background:#111;border-radius:50%;animation:blinkEye 2.8s infinite}
+@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
+.frog-hand{position:absolute;top:58px;font-size:28px;z-index:5;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.hand-left{left:28px;transform-origin:bottom right;animation:throwLeft 0.85s ease-in-out infinite alternate}
+.hand-right{right:28px;transform-origin:bottom left;animation:throwRight 0.85s ease-in-out infinite alternate}
+@keyframes throwLeft{from{transform:rotate(-20deg) translateY(0)}to{transform:rotate(35deg) translateY(-14px) scale(1.1)}}
+@keyframes throwRight{from{transform:rotate(20deg) translateY(0)}to{transform:rotate(-35deg) translateY(-14px) scale(1.1)}}
+.frog-bubble{position:absolute;left:62%;top:2px;background:#fff;color:#000;font-size:12px;font-weight:800;padding:7px 10px;border-radius:14px;border-bottom-left-radius:2px;max-width:145px;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 1px #00000010;z-index:6;animation:bubblePop .5s ease}
+@keyframes bubblePop{from{transform:scale(.7)}to{transform:scale(1)}}
+.money-particle{position:absolute;top:55px;font-size:22px;z-index:2;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.money-particle.fly{animation:moneyFly 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes moneyFly{0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--tx),110px) rotate(360deg) scale(1.1)}}
+.coin-particle{position:absolute;top:60px;font-size:16px;z-index:2;pointer-events:none;opacity:0}
+.coin-particle.fly{animation:coinFly 1.4s ease-out forwards}
+@keyframes coinFly{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--tx),90px) rotate(720deg) scale(1)}}
+
+/* ===== АВТОМАТ УЛЬТРА 3D ===== */
+.machine{position:relative;background:linear-gradient(180deg,#5a1aa0 0%,#3a0a80 30%,#220a4a 60%,#12032b 100%);border-radius:28px;padding:16px 12px 16px;border:2px solid #ffb80066;box-shadow:0 30px 60px rgba(0,0,0,.75),0 6px 0 #0a0218,0 0 40px #7a2eff44,inset 0 2px 0 #ffffff55,inset 0 -12px 22px rgba(0,0,0,.45);transform:rotateX(5deg) translateZ(0);transform-style:preserve-3d}
 .lights{display:flex;justify-content:space-between;padding:2px 10px 12px}
-.lights i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffb800 40%,#ff7a00);box-shadow:0 0 12px #ffb800,0 2px 2px rgba(0,0,0,.5);animation:blink .7s infinite alternate}
-.lights i:nth-child(even){background:radial-gradient(circle at 30% 30%,#fff,#ff5ea8 40%,#c4005a);box-shadow:0 0 12px #ff5ea8;animation-delay:.35s}
-@keyframes blink{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.8)}}
-.reels-box{background:linear-gradient(180deg,#0a0218,#2a0a5e);border:7px solid #0a0218;border-radius:18px;overflow:hidden;position:relative;box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #ffb80055;margin-right:28px}
+.lights i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffb800 40%,#ff7a00);box-shadow:0 0 14px #ffb800,0 2px 2px rgba(0,0,0,.5);animation:blink .65s infinite alternate}
+.lights i:nth-child(even){background:radial-gradient(circle at 30% 30%,#fff,#ff5ea8 40%,#c4005a);box-shadow:0 0 14px #ff5ea8;animation-delay:.32s}
+@keyframes blink{from{opacity:1;transform:scale(1)}to{opacity:.3;transform:scale(.78)}}
+.reels-box{background:linear-gradient(180deg,#0a0218,#2a0a5e);border:7px solid #0a0218;border-radius:18px;overflow:hidden;position:relative;box-shadow:inset 0 0 35px rgba(0,0,0,.85),0 0 0 2px #ffb80066,0 0 25px #ffb80033;margin-right:28px}
 .reels{display:flex;gap:4px;padding:4px}
-.reel{flex:1;height:210px;overflow:hidden;background:linear-gradient(180deg,#fff8e0,#f5f0e6 20%,#fff 50%,#e8dfc5 100%);position:relative;border-radius:10px;box-shadow:inset 0 10px 15px rgba(0,0,0,.35),inset 0 -10px 15px rgba(0,0,0,.35),0 4px 8px rgba(0,0,0,.4)}
+.reel{flex:1;height:210px;overflow:hidden;background:linear-gradient(180deg,#fff8e0,#f5f0e6 20%,#fff 50%,#e8dfc5 100%);position:relative;border-radius:10px;box-shadow:inset 0 14px 18px rgba(0,0,0,.38),inset 0 -14px 18px rgba(0,0,0,.38),0 4px 8px rgba(0,0,0,.4)}
 .strip{position:absolute;left:0;top:0;width:100%;will-change:transform}
 .cell{height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;background:transparent;border-bottom:1px solid #00000010;text-shadow:0 2px 0 #00000022}
 .cell b{font-size:14px;background:linear-gradient(180deg,#3a3a3a,#111);color:#fff;padding:4px 9px;border-radius:7px;letter-spacing:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.payline{position:absolute;left:0;right:0;top:50%;height:3px;background:linear-gradient(90deg,transparent,#ff0000,#ff0000,transparent);transform:translateY(-50%);pointer-events:none;z-index:5;box-shadow:0 0 10px #ff0000}
-.win-flash{animation:winFlash .4s infinite alternate}
-@keyframes winFlash{from{box-shadow:0 0 0 #ffb800}to{box-shadow:0 0 35px #ffb800,0 0 60px #ff7a00}}
+.payline{position:absolute;left:0;right:0;top:50%;height:3px;background:linear-gradient(90deg,transparent,#ff0000,#ff0000,transparent);transform:translateY(-50%);pointer-events:none;z-index:5;box-shadow:0 0 12px #ff0000}
+.win-flash{animation:winFlash .35s infinite alternate}
+@keyframes winFlash{from{box-shadow:0 0 0 #ffb800}to{box-shadow:0 0 40px #ffb800,0 0 70px #ff7a00}}
 .lever-zone{position:absolute;right:0;top:50px;bottom:30px;width:38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:10;touch-action:none;cursor:grab}
 .lever-track{width:10px;height:130px;background:linear-gradient(180deg,#1a0538,#0a0218);border-radius:8px;border:1px solid #ffffff22;box-shadow:inset 0 2px 6px rgba(0,0,0,.8);position:relative}
 .lever-arm{position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;display:flex;flex-direction:column;align-items:center;will-change:transform}
-.lever-ball{width:34px;height:34px;background:radial-gradient(circle at 30% 30%,#ff8a80,#ff3b30 55%,#a00);border-radius:50%;box-shadow:0 5px 0 #700,0 8px 16px rgba(0,0,0,.6),inset 0 2px 3px #ffffff88;border:2px solid #ffffff33;touch-action:none}
+.lever-ball{width:34px;height:34px;background:radial-gradient(circle at 30% 30%,#ff8a80,#ff3b30 55%,#a00);border-radius:50%;box-shadow:0 5px 0 #700,0 8px 16px rgba(0,0,0,.6),inset 0 2px 3px #ffffff88,0 0 15px #ff3b3055;border:2px solid #ffffff33;touch-action:none}
 .lever-stick{width:9px;height:78px;background:linear-gradient(90deg,#888,#eee,#888);border-radius:5px;margin-top:-2px;box-shadow:0 3px 6px rgba(0,0,0,.5)}
-.lever-hint{font-size:9px;font-weight:900;color:#ffb800;text-align:center;margin-top:6px;line-height:1.1;text-shadow:0 1px 2px #000}
-.lever-zone.pulling{cursor:grabbing}
-.section-label{margin:18px 2px 8px;font-size:12px;letter-spacing:1.5px;opacity:.7;font-weight:800}
-.paytable{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.pay-item{min-width:84px;background:linear-gradient(180deg,#ffffff1f,#ffffff0a);border:1px solid #ffffff22;border-radius:14px;padding:9px 6px;text-align:center;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-.pay-item .emoji{font-size:24px}
+.lever-hint{font-size:9px;font-weight:900;color:#ffb800;text-align:center;margin-top:6px;line-height:1.1;text-shadow:0 1px 2px #000,0 0 8px #ffb800}
+.section-label{margin:18px 2px 8px;font-size:12px;letter-spacing:1.5px;opacity:.75;font-weight:800;position:relative;z-index:2}
+.paytable{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;position:relative;z-index:2}
+.pay-item{min-width:84px;background:linear-gradient(180deg,#ffffff22,#ffffff0a);border:1px solid #ffffff22;border-radius:14px;padding:9px 6px;text-align:center;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 1px 0 #ffffff22}
+.pay-item .emoji{font-size:24px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .pay-item .mult{font-size:11px;opacity:.8;margin:3px 0}
-.pay-item .val{font-weight:900;color:#ffb800;font-size:13px}
-.pay-item.jackpot{background:linear-gradient(180deg,#ffb800,#ff7a00);color:#000;border-color:#fff;box-shadow:0 0 18px #ffb80088}
+.pay-item .val{font-weight:900;color:#ffb800;font-size:13px;text-shadow:0 0 8px #ffb80066}
+.pay-item.jackpot{background:linear-gradient(180deg,#ffd700,#ff7a00);color:#000;border-color:#fff;box-shadow:0 0 22px #ffb80099}
 .pay-item.jackpot .val{color:#000}
-.bets{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none}
-.bet{flex-shrink:0;min-width:60px;height:38px;border-radius:22px;background:linear-gradient(180deg,#ffffff22,#ffffff0a);border:1px solid #ffffff33;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.3)}
-.bet.active{background:linear-gradient(180deg,#ffd700,#ffb800);color:#000;box-shadow:0 0 16px #ffb80099;transform:scale(1.05)}
+.bets{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none;position:relative;z-index:2}
+.bet{flex-shrink:0;min-width:60px;height:38px;border-radius:22px;background:linear-gradient(180deg,#ffffff22,#ffffff0a);border:1px solid #ffffff33;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 #ffffff22}
+.bet.active{background:linear-gradient(180deg,#ffd700,#ffb800);color:#000;box-shadow:0 0 18px #ffb800aa;transform:scale(1.06)}
 .bet span{font-size:12px}
 .controls{display:flex;gap:10px;align-items:center;margin-top:2px;position:relative;z-index:20}
-.btn-auto{width:62px;height:62px;border-radius:18px;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;color:#fff;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 6px 0 #0a0218,0 8px 14px rgba(0,0,0,.4);touch-action:manipulation}
-.btn-auto.on{background:linear-gradient(180deg,#ffb800,#ff7a00);color:#000;box-shadow:0 0 18px #ffb800}
+.btn-auto{width:62px;height:62px;border-radius:18px;background:linear-gradient(180deg,#3a1a70,#220a4a);border:1px solid #ffffff33;color:#fff;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 6px 0 #0a0218,0 8px 14px rgba(0,0,0,.4),inset 0 1px 0 #ffffff33;touch-action:manipulation}
+.btn-auto.on{background:linear-gradient(180deg,#ffb800,#ff7a00);color:#000;box-shadow:0 0 20px #ffb800}
 .btn-auto:active{transform:translateY(4px)}
-.btn-spin{flex:1;height:62px;border:none;border-radius:18px;background:linear-gradient(180deg,#3aff7a,#00c853 50%,#009624);color:#fff;font-size:21px;font-weight:900;letter-spacing:1.5px;box-shadow:0 7px 0 #005a14,0 12px 22px rgba(0,0,0,.5),inset 0 2px 0 #ffffff88;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.3);touch-action:manipulation}
+.btn-spin{flex:1;height:62px;border:none;border-radius:18px;background:linear-gradient(180deg,#3aff7a,#00c853 50%,#009624);color:#fff;font-size:21px;font-weight:900;letter-spacing:1.5px;box-shadow:0 7px 0 #005a14,0 12px 22px rgba(0,0,0,.5),inset 0 2px 0 #ffffff88,0 0 25px #00ff6633;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.3);touch-action:manipulation}
 .btn-spin:active{transform:translateY(5px);box-shadow:0 2px 0 #005a14}
 .btn-spin small{display:block;font-size:12px;font-weight:700;opacity:.95}
-.btn-speed{width:72px;height:62px;border-radius:18px;background:linear-gradient(180deg,#ffd700,#ff7a00);border:none;color:#000;font-weight:900;font-size:14px;line-height:1.15;cursor:pointer;box-shadow:0 6px 0 #8a4a00,0 8px 14px rgba(0,0,0,.4);touch-action:manipulation}
-.btn-speed.on{outline:3px solid #fff;box-shadow:0 0 18px #ffb800}
+.btn-speed{width:72px;height:62px;border-radius:18px;background:linear-gradient(180deg,#ffd700,#ff7a00);border:none;color:#000;font-weight:900;font-size:14px;line-height:1.15;cursor:pointer;box-shadow:0 6px 0 #8a4a00,0 8px 14px rgba(0,0,0,.4),inset 0 1px 0 #ffffff88;touch-action:manipulation}
+.btn-speed.on{outline:3px solid #fff;box-shadow:0 0 20px #ffb800}
 .btn-speed:active{transform:translateY(4px)}
-.notice{background:linear-gradient(90deg,#ff3b30,#ff7a00);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:800;margin-top:14px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.notice{background:linear-gradient(90deg,#ff3b30,#ff7a00);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:800;margin-top:14px;box-shadow:0 6px 14px rgba(0,0,0,.4);position:relative;z-index:2}
 .notice button{background:#fff;border:none;padding:9px 15px;border-radius:22px;font-weight:900;font-size:12px;cursor:pointer}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
-.modal-box{background:linear-gradient(180deg,#2a0a5e,#12032b);border:1px solid #ffb80088;border-radius:20px;padding:22px;text-align:center;max-width:320px;box-shadow:0 20px 50px rgba(0,0,0,.8)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;padding:20px;backdrop-filter:blur(3px)}
+.modal-box{background:linear-gradient(180deg,#2a0a5e,#12032b);border:1px solid #ffb80088;border-radius:20px;padding:22px;text-align:center;max-width:320px;box-shadow:0 20px 50px rgba(0,0,0,.8),0 0 30px #ffb80022}
 .modal-box h2{color:#ffb800;font-size:20px;margin-bottom:8px}
 .modal-box p{font-size:14px;opacity:.9;line-height:1.5}
 .modal-box button{margin-top:14px;background:#ffb800;border:none;padding:11px 22px;border-radius:14px;font-weight:900;font-size:15px;width:100%;cursor:pointer}
-.sound-toggle{font-size:12px;opacity:.7;margin-top:10px;text-align:center;cursor:pointer}
-.hint{font-size:11px;text-align:center;opacity:.6;margin-top:8px}
+.sound-toggle{font-size:12px;opacity:.7;margin-top:10px;text-align:center;cursor:pointer;position:relative;z-index:2}
+.hint{font-size:11px;text-align:center;opacity:.6;margin-top:8px;position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -85,32 +105,38 @@ body{background:radial-gradient(circle at 50% -10%,#5a1aa0 0%,#2a0a5e 30%,#12032
   </div>
 </div>
 
-<div class="frog-wrap">
-  <div class="bubble" id="bubble">Тяни рычаг!</div>
-  <div class="frog">🐸</div>
-  <div class="money" style="left:58%">💵</div>
-  <div class="money" style="left:68%;animation-delay:.6s">💵</div>
-  <div class="money" style="left:48%;animation-delay:1.1s">💵</div>
-</div>
-
-<div class="machine" id="machine">
-  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="reels-box">
-    <div class="payline"></div>
-    <div class="reels">
-      <div class="reel"><div class="strip" id="strip1"></div></div>
-      <div class="reel"><div class="strip" id="strip2"></div></div>
-      <div class="reel"><div class="strip" id="strip3"></div></div>
+<div class="stage" id="stage">
+  <!-- ЛЯГУШКА СИДИТ НА АВТОМАТЕ -->
+  <div class="frog-on-machine" id="frogWrap">
+    <div class="frog-body" id="frogBody">
+      <div class="frog-eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div>
+      <div class="frog-face">🐸</div>
+      <div class="frog-hand hand-left">🤲</div>
+      <div class="frog-hand hand-right">🤲</div>
+      <div class="frog-bubble" id="bubble">Тяни рычаг!</div>
     </div>
+    <div id="particles"></div>
   </div>
-  <div class="lever-zone" id="leverZone">
-    <div class="lever-track">
-      <div class="lever-arm" id="leverArm">
-        <div class="lever-ball" id="leverBall"></div>
-        <div class="lever-stick"></div>
+
+  <div class="machine" id="machine">
+    <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="reels-box">
+      <div class="payline"></div>
+      <div class="reels">
+        <div class="reel"><div class="strip" id="strip1"></div></div>
+        <div class="reel"><div class="strip" id="strip2"></div></div>
+        <div class="reel"><div class="strip" id="strip3"></div></div>
       </div>
     </div>
-    <div class="lever-hint">ТЯНИ<br>ВНИЗ 👇</div>
+    <div class="lever-zone" id="leverZone">
+      <div class="lever-track">
+        <div class="lever-arm" id="leverArm">
+          <div class="lever-ball" id="leverBall"></div>
+          <div class="lever-stick"></div>
+        </div>
+      </div>
+      <div class="lever-hint">ТЯНИ<br>ВНИЗ 👇</div>
+    </div>
   </div>
 </div>
 <div class="hint">👉 Тяни рычаг вниз — или жми КРУТИТЬ / АВТО / 2x SPEED</div>
@@ -172,6 +198,7 @@ function sndSpin(){ if(!soundOn) return; for(let i=0;i<12;i++) beep(200+i*40, 0.
 function sndStop(){ beep(500,0.12,'square',0.12); setTimeout(()=>beep(700,0.12,'square',0.12),80); }
 function sndWin(){ if(!soundOn) return; [523,659,784,1046,1318].forEach((f,i)=>beep(f,0.25,'square',0.12,i*0.12)); setTimeout(()=>beep(1568,0.5,'square',0.15),600); }
 function sndLose(){ beep(300,0.2,'sawtooth',0.08); setTimeout(()=>beep(200,0.3,'sawtooth',0.08),150); }
+function sndCoin(){ beep(1200,0.08,'sine',0.1); setTimeout(()=>beep(1500,0.1,'sine',0.1),60); }
 function toggleSound(){
   soundOn=!soundOn;
   document.getElementById('soundBtn').innerText = soundOn ? '🔊' : '🔇';
@@ -180,6 +207,29 @@ function toggleSound(){
 }
 document.addEventListener('touchstart', ensureAudio, {once:true});
 document.addEventListener('click', ensureAudio, {once:true});
+
+// ===== ЛЯГУШКА КИДАЕТ ДЕНЬГИ - ЧАСТИЦЫ =====
+function throwMoney(amount=3){
+  let box = document.getElementById('particles');
+  for(let i=0;i<amount;i++){
+    setTimeout(()=>{
+      let el = document.createElement('div');
+      let isCoin = Math.random()<0.35;
+      el.className = isCoin ? 'coin-particle fly' : 'money-particle fly';
+      el.innerText = isCoin ? (Math.random()<0.5?'🪙':'⭐') : (Math.random()<0.5?'💵':'💶');
+      let startX = 60 + Math.random()*90;
+      let tx = (Math.random()-0.5)*180;
+      el.style.left = startX+'px';
+      el.style.setProperty('--tx', tx+'px');
+      box.appendChild(el);
+      if(isCoin) sndCoin();
+      setTimeout(()=>el.remove(), 1700);
+    }, i*130);
+  }
+}
+// лягушка кидает деньги каждые 2 секунды + при выигрыше много
+setInterval(()=>{ if(!spinning) throwMoney(2); }, 2200);
+setTimeout(()=>throwMoney(4), 600);
 
 const bets = [10,20,30,50,100,200];
 const symbols = [
@@ -227,15 +277,20 @@ function toggleAuto(){
   }
 }
 function showTopup(){ sndClick(); document.getElementById('modalBal').innerText = balance+' ⭐'; document.getElementById('topupModal').style.display='flex'; }
-function closeTopup(){ sndClick(); document.getElementById('topupModal').style.display='none'; }
-function say(t){ document.getElementById('bubble').innerText=t; }
-const phrases = ["Крути ещё!","Тяни рычаг!","Дерните мое плечо!","Е, что происходит?","Давай 777!","Сейчас будет 777!"];
+function closeTopup(){ sndClick(); document.getElementById('topupModal').style.display='none'; function say(t){
+  let b = document.getElementById('bubble');
+  b.innerText=t;
+  b.style.animation='none'; b.offsetHeight; b.style.animation='bubblePop .4s ease';
+  let f = document.getElementById('frogBody');
+  f.style.transform='translateY(-10px) scale(1.08)';
+  setTimeout(()=>f.style.transform='',220);
+}
+const phrases = ["Крути ещё!","Тяни рычаг!","Дерните мое плечо!","Е, что происходит?","Давай 777!","Сейчас будет 777!","Кидаю бабки!"];
 
-// --- ПРИВЯЗКА КНОПОК - 100% РАБОТАЮТ ---
+// --- КНОПКИ 100% РАБОТАЮТ ---
 document.getElementById('spinBtn').addEventListener('click', ()=>{ spin(); });
 document.getElementById('autoBtn').addEventListener('click', ()=>{ toggleAuto(); });
 document.getElementById('speedBtn').addEventListener('click', ()=>{ toggleSpeed(); });
-// для телефона - touch тоже
 document.getElementById('spinBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); spin(); }, {passive:false});
 document.getElementById('autoBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); toggleAuto(); }, {passive:false});
 document.getElementById('speedBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); toggleSpeed(); }, {passive:false});
@@ -284,6 +339,14 @@ leverZone.addEventListener('mousedown', leverStart);
 window.addEventListener('mousemove', leverMove);
 window.addEventListener('mouseup', leverEnd);
 
+// ===== ПАРАЛЛАКС =====
+let stage = document.getElementById('stage');
+document.addEventListener('mousemove', (e)=>{
+  let x = (e.clientX / window.innerWidth - 0.5) * 8;
+  let y = (e.clientY / window.innerHeight - 0.5) * 4;
+  stage.style.transform = `translateX(${x}px) translateY(${y}px)`;
+});
+
 function spin(){
   if(spinning) return;
   ensureAudio();
@@ -299,6 +362,7 @@ function spin(){
   spinning = true;
   sndSpin();
   say(phrases[Math.floor(Math.random()*phrases.length)]);
+  throwMoney(3);
   leverArm.style.transition = 'transform 0.2s';
   leverArm.style.transform = 'translateX(-50%) translateY(70px)';
   setTimeout(()=>{ leverArm.style.transition='transform 0.35s cubic-bezier(0.2,1.5,0.4,1)'; leverArm.style.transform='translateX(-50%) translateY(0px)'; }, 220);
@@ -319,11 +383,12 @@ function spin(){
     let target = totalHeight - 70*3 - 70;
     strip.style.transition='none';
     strip.style.transform='translateY(0px)';
+    strip.style.filter='blur(1.5px)';
     requestAnimationFrame(()=>{
       let duration = (1500 + idx*750) / speed;
       strip.style.transition=`transform ${duration}ms cubic-bezier(0.12,0.8,0.22,1)`;
       strip.style.transform=`translateY(${-target}px)`;
-      setTimeout(()=>{ sndStop(); if(idx===2) finish(results); }, duration+50);
+      setTimeout(()=>{ strip.style.filter='none'; sndStop(); if(idx===2) finish(results); }, duration+50);
     });
   });
 }
@@ -337,6 +402,7 @@ function finish(results){
     document.getElementById('balance').innerText = balance;
     say("777!!! ДЖЕКПОТ!!! 🔥🔥🔥");
     document.getElementById('machine').classList.add('win-flash');
+    throwMoney(12);
     setTimeout(()=>document.getElementById('machine').classList.remove('win-flash'),2000);
     sndWin();
   } else if(allSame){
