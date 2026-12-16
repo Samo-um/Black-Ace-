@@ -1,226 +1,131 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Штормовой маяк</title>
-<meta name="claude:search" content="Анимация слот-игры на морскую тему с виртуальными очками. Нажатие на круглую кнопку крутит пять барабанов, молнии превращают символы в WILD с множителем.">
+<title>BLACK ACE - Aurum Royale</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;box-sizing:border-box;--h:64px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 *{box-sizing:border-box}
-body{margin:0;background:#06141c;color:#e8f6f2;font-family:system-ui,sans-serif;text-align:center}
-main{max-width:420px;margin:auto;padding:12px}
-h1{font-size:28px;color:#ff8a65;letter-spacing:2px;text-shadow:0 0 14px #ff8a65;margin:40px 0 24px}
-#reels{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px;border:2px solid #3fbfad;border-radius:10px;background:#0b2630}
-.reel{height:calc(var(--h)*3);overflow:hidden}
-.cell{height:var(--h);display:grid;place-items:center;font-size:36px;transition:opacity .3s,filter .3s}
-.wild{font:900 14px system-ui;color:#201000;background:radial-gradient(#fff3a0,#f5a623 65%,#7a4b00);border-radius:50%;margin:0 2px;animation:pop .45s}
-.dim .cell:not(.hit){opacity:.3}
-.hit{filter:drop-shadow(0 0 8px #7ff);animation:pulse .6s infinite alternate}
-@keyframes pop{from{transform:scale(2.2);filter:brightness(4)}}
-@keyframes pulse{to{transform:scale(1.12)}}
-#spin{width:96px;height:96px;margin:28px 0 16px;border-radius:50%;border:5px solid #d9a441;background:radial-gradient(#4de0c8,#0b3b4a);font-size:40px;color:#fff;cursor:pointer}
-#spin:disabled{animation:turn 1s linear infinite;box-shadow:0 0 30px #7ff}
-@keyframes turn{to{transform:rotate(360deg)}}
-#bar{display:flex;justify-content:space-between;background:#0f4655;padding:10px 14px;border-radius:8px}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#reels{border:3px solid transparent;background:linear-gradient(#06131f,#06131f) padding-box,linear-gradient(135deg,#fff3b0,#9a5f0c,#ffe58a,#7a4b00) border-box;box-shadow:0 0 28px #f4c04a55,0 12px 30px #000}
-h1{font-family:Georgia,serif;color:transparent;text-shadow:none;background:linear-gradient(#fff8c9,#f4c04a 50%,#9a5f0c);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 6px #000)}
-body{background:linear-gradient(#020a1f,#0b3a63 55%,#06141c) fixed;overflow-x:hidden}
-main{position:relative;z-index:1}
-.cell:not(.wild){margin:0 1px;border-radius:10px;background:radial-gradient(circle,#2b6f9e,#0a2442 75%);box-shadow:inset 0 0 0 1px #6fd3ff55}
-.sea{position:fixed;left:-50%;width:200%;height:160px;bottom:-70px;border-radius:44%;background:#0e6b7a55;animation:wave 7s ease-in-out infinite alternate}
-.sea+.sea{bottom:-90px;animation-duration:5s;animation-direction:alternate-reverse}
-@keyframes wave{from{transform:translateX(-8%) rotate(-3deg)}to{transform:translateX(8%) rotate(3deg)}}
-.shake{animation:shake .3s}
-@keyframes shake{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,2px)}}
-#big{position:fixed;top:40%;left:0;right:0;z-index:2;font-size:52px;font-weight:900;color:#ffe27a;text-shadow:0 0 24px #f80,0 4px 0 #7a3b00;pointer-events:none}
-#big:not(:empty){animation:pop .5s}
+body{margin:0;color:#f6e7b8;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;text-align:center;background:#050505}
+main{max-width:430px;margin:auto;padding:10px}
+.sub{font-size:22px;letter-spacing:6px;color:#c9a6ff;text-shadow:0 0 14px #8a4bff}
+h1{margin:2px 0;font-size:32px;letter-spacing:3px;background:linear-gradient(100deg,#8a6116 20%,#fff3bd 50%,#8a6116 80%) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200%}}
+.panel{border:1px solid #d4a63f88;border-radius:16px;background:#0c0b0acc;margin:8px 0;padding:8px}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;color:#f6e7b8;background:#14110b;border:1px solid #d4a63f88;border-radius:20px;padding:7px 13px;cursor:pointer}
+.on{background:linear-gradient(#ffe9a0,#b98620);color:#140d00}
+.gift{width:72px;border-radius:14px;border:1px solid #d4a63f66;background:radial-gradient(circle at 50% 35%,#3a3a40,#0b0b0d 75%);padding:8px 4px;animation:float 3s ease-in-out infinite}
+.gift .emoji{font-size:34px;display:block}.gift .name{font-size:12px;display:block;margin-top:4px}
+@keyframes float{50%{transform:translateY(-6px)}}
+#reels{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.reel{height:192px;overflow:hidden}
+.cell{height:64px;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle,#2b2b30,#0a0a0c 75%);border-radius:10px;box-shadow:inset 0 0 0 1px #d4a63f33}
+.dim .cell:not(.hit){opacity:.25}
+.hit{animation:hit .7s ease-in-out infinite alternate}
+@keyframes hit{to{transform:scale(1.15);filter:drop-shadow(0 0 12px #ffd76a)}}
+#spin{width:100%;font-size:26px;letter-spacing:4px;padding:12px;border-radius:40px}
+#spin:disabled{opacity:.5}
+#pop{position:fixed;inset:25% 0 auto;z-index:3;pointer-events:none;font-size:46px;text-shadow:0 0 30px #fb0}
+#pop>*{animation:enter 1.2s cubic-bezier(.2,1.4,.3,1)}
+@keyframes enter{from{transform:scale(0) rotate(-200deg);opacity:0}}
 </style>
 </head>
 <body>
-<canvas id="bg" style="z-index:0"></canvas>
-<div id="big"></div>
 <main>
-<h1>ШТОРМОВОЙ МАЯК</h1>
-<div id="reels"></div>
-<button id="spin" aria-label="Крутить">⟳</button>
-<div id="bar"><span>Ставка: 8</span><b id="msg">Жми!</b><span>Очки: <b id="bal">200</b></span></div>
-<p style="opacity:.6;font-size:12px">Демо: только виртуальные очки</p>
+<div class="row"><button id="buy">⭐ Купить 1000 монет</button><button>💎 Кошелек TON</button></div>
+<div class="row" id="gifts"></div>
+<h1>BLACK ACE</h1>
+<div class="sub">✦ Aurum Royale ✦</div>
+<div class="panel"><div id="reels"></div></div>
+<div class="panel" id="info">Баланс: 1000 • Ставка: 10 • Жми СТАРТ</div>
+<div class="row" id="bets"></div>
+<button id="spin" class="on">СТАРТ</button>
+<div class="row"><button id="auto">Авто</button><button id="snd" class="on">🔊 Звук: ВКЛ</button><button id="musicBtn" class="on">🎵 Музыка: ВКЛ</button></div>
+<div class="panel" style="font-size:13px">Только виртуальные очки • Музыка играет в фоне, прокрутка - с трещеткой</div>
 </main>
-<canvas id="fx"></canvas>
+<div id="pop"></div>
+
 <script>
-const SYM=['⚓','🐙','🧭','🐚','🐳','⛵'];
+let tg=window.Telegram?.WebApp; if(tg) tg.expand();
+
+// ============ 1. ТВОЯ МУЗЫКА ============
+// ВАРИАНТ А - если у тебя есть файл music.mp3 рядом с index.html, он заиграет сам
+// ВАРИАНТ Б - если у тебя есть твой SPIN='...', вставь его вместо ПУСТО, в кавычки ниже
+const MUSIC_B64 = ""; // <-- сюда вставь твой SPIN без кавычек, если есть
+let musicAudio = null;
+let musicOn = true;
+let soundOn = true;
+let ac = null;
+
+function getMusic(){
+  if(!musicAudio){
+    if(MUSIC_B64){
+      musicAudio = new Audio('data:audio/mpeg;base64,' + MUSIC_B64);
+    } else {
+      musicAudio = new Audio('music.mp3');
+    }
+    musicAudio.loop = true;
+    musicAudio.volume = 0.35;
+  }
+  return musicAudio;
+}
+function playMusic(){
+  if(!musicOn) return;
+  try{ getMusic().play().catch(()=>{}); }catch(e){}
+}
+function stopMusic(){ try{ getMusic().pause(); }catch(e){} }
+
+// ============ 2. ЗВУК ПРОКРУТА КАК НА ВИДЕО ============
+function ensureAudio(){
+  if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(ac && ac.state==='suspended') ac.resume();
+}
+function tick(){
+  if(!soundOn) return; ensureAudio(); if(!ac) return;
+  // короткий щелчок барабана - как трещетка в слотах
+  let t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+  o.type='square'; o.frequency.setValueAtTime(1200+Math.random()*600, t);
+  f.type='bandpass'; f.frequency.value=2000; f.Q.value=4;
+  g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.05);
+  o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.06);
+}
+function sndSpin(){
+  if(!soundOn) return;
+  // трещетка на всю прокрутку
+  for(let i=0;i<18;i++) setTimeout(tick, i*75);
+}
+function sndStop(){ if(!soundOn) return; ensureAudio(); if(!ac) return; let t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.setValueAtTime(600,t); o.frequency.exponentialRampToValueAtTime(300,t+0.15); g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.2); }
+function sndCoin(){ if(!soundOn) return; ensureAudio(); if(!ac) return; [1800,2400].forEach((fr,i)=>{ let t=ac.currentTime+i*0.08, o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=fr; g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.16); }); }
+function sndWin(){ if(!soundOn) return; [523,659,784,1046].forEach((f,i)=>{ setTimeout(()=>{ ensureAudio(); if(!ac) return; let t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.1,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.26); }, i*120); }); }
+
+// запуск музыки при первом тапе - Телеграм требует тап
+document.addEventListener('click', ()=>{ ensureAudio(); playMusic(); }, {once:true});
+document.addEventListener('touchstart', ()=>{ ensureAudio(); playMusic(); }, {once:true});
+
+// ============ 3. ИГРА - НЕ ТРОГАЛ ============
+const SYM=['7️⃣','💎','👑','🔔','🍇','🍒','⭐','🃏'];
+const GIFTS=[{e:'🧸',n:'Мишка',v:50},{e:'🌹',n:'Роза',v:100},{e:'💍',n:'Кольцо',v:250},{e:'⌚',n:'Часы',v:500},{e:'🚗',n:'Машина',v:1000}];
+let bal=1000, bet=10, auto=false, autoTimer=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.random()*n|0;
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const cv=$('fx'),g=cv.getContext('2d');
-let bal=200,spins=0,ac;
-
-// Звук без файлов: шум для грома, треска и ударов, колокольные обертоны для выигрыша
-function noise(dur,freq,vol,delay=0,type='lowpass'){
-  const n=ac.sampleRate*dur|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);
-  for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**3;
-  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();
-  s.buffer=b;f.type=type;f.frequency.value=freq;v.gain.value=vol;
-  s.connect(f).connect(v).connect(ac.destination);s.start(ac.currentTime+delay);
-}
-function thunder(){
-  noise(.12,2500,.7,0,'highpass');noise(1.6,400,1);noise(2.2,120,1,.1);
-}
-function tone(freq,delay){
-  [[1,.14,.9],[2.76,.05,.4],[5.4,.02,.2]].forEach(([m,vol,len])=>{
-    const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+delay;
-    o.frequency.value=freq*m;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+len);
-    o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len);
-  });
-}
-
-var GEMS;
-// Золотые символы: векторные фигуры с металлическим градиентом, тенью и эмалевым медальоном
-function makeGems(){
-  const line=(d,w=9)=>`<path d='${d}' fill='none' stroke='url(#g)' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'/>`;
-  const solid=d=>`<path d='${d}' fill='url(#g)' stroke='#5a3500' stroke-width='1.5'/>`;
-  const ring=(x,y,r,w)=>`<circle cx='${x}' cy='${y}' r='${r}' fill='none' stroke='url(#g)' stroke-width='${w}'/>`;
-  GEMS=[
-    ['#0d4f8b',ring(50,23,7,5)+line('M50 30V78M36 39H64M22 58Q26 80 50 80Q74 80 78 58')+solid('M14 64L23 49L32 63ZM86 64L77 49L68 63Z')],
-    ['#7a1420',ring(50,50,22,7)+ring(50,50,7,6)+line('M50 14V86M14 50H86M25 25L75 75M75 25L25 75',5)],
-    ['#0b6b5a',ring(50,50,33,5)+solid('M50 12L59 41L88 50L59 59L50 88L41 59L12 50L41 41Z')+`<circle cx='50' cy='50' r='6' fill='#c0392b'/>`],
-    ['#4b1d78',solid('M50 80L14 46Q18 18 34 27Q50 6 66 27Q82 18 86 46Z')+line('M50 76L30 33M50 76V24M50 76L70 33',2)+`<circle cx='50' cy='70' r='13' fill='url(#p)'/>`],
-    ['#8a4b08',ring(50,19,9,4)+solid('M32 36L50 24L68 36ZM30 74H70L76 84H24Z')+`<path d='M36 38H64L68 72H32Z' fill='url(#l)'/>`+line('M36 38L32 72M50 38V72M64 38L68 72',4)],
-    ['#12395c',solid('M14 66H86L72 84H30ZM48 12V60H18ZM55 24Q84 40 80 60H55Z')+line('M51 12V66',4)]
-  ].map(([bg,art])=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 116 116'><defs><linearGradient id='g' gradientUnits='userSpaceOnUse' x1='20' y1='0' x2='75' y2='100'><stop stop-color='#fff8c9'/><stop offset='.35' stop-color='#f4c04a'/><stop offset='.55' stop-color='#9a5f0c'/><stop offset='.75' stop-color='#ffe58a'/><stop offset='1' stop-color='#a86a10'/></linearGradient><radialGradient id='b'><stop stop-color='${bg}'/><stop offset='1' stop-color='#02060c'/></radialGradient><radialGradient id='p' cx='.35' cy='.3'><stop stop-color='#fff'/><stop offset='1' stop-color='#8fb8d8'/></radialGradient><radialGradient id='l'><stop stop-color='#fffbe0'/><stop offset='1' stop-color='#ff8c00'/></radialGradient></defs><circle cx='50' cy='50' r='53' fill='url(#b)' stroke='url(#g)' stroke-width='4'/><g transform='translate(8 8) scale(.84)'><g transform='translate(2 3)' opacity='.35' style='filter:brightness(0)'>${art}</g>${art}</g><ellipse cx='50' cy='20' rx='32' ry='14' fill='#fff' opacity='.13'/></svg>`));
-}
-
-// Небо и океан считаются на видеокарте для каждого пикселя
-var flash=0;
-function sea(){
-  const c=document.getElementById('bg'),G=c.getContext('webgl');if(!G)return;
-  const p=G.createProgram();
-  [[G.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[G.FRAGMENT_SHADER,`precision mediump float;uniform vec2 r;uniform float t,f;
-float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*4375.5);}
-float n(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+1.),q.x),q.y);}
-float m(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
-void main(){vec2 u=gl_FragCoord.xy/r;float y=u.y-.35;vec3 c;
-if(y>0.){vec2 s=vec2((u.x-.5)*r.x/r.y,1.)/(y+.18);float k=m(s*1.3+vec2(t*.06,t*.03));c=mix(vec3(.02,.04,.07),vec3(.22,.28,.36),smoothstep(.3,.75,k))+f*k*k*vec3(.8,.9,1.2);}
-else{float d=.12/(-y+.02);vec2 s=vec2((u.x-.5)*d*4.,d*3.+t*.5);float w=m(s+m(s*.7+t*.3));c=mix(vec3(.01,.05,.07),vec3(.12,.25,.3),smoothstep(.35,.7,w))+smoothstep(.68,.82,w)*.35+f*w*.5;c=mix(c,vec3(.12,.16,.22),smoothstep(-.12,0.,y));}
-vec2 q=(u-vec2(.14,.92))*vec2(r.x/r.y,1.);float md=length(q);c+=smoothstep(.035,.03,md)*vec3(.9,.95,1.)*(.75+.25*n(q*90.))+.012/(md+.04)*vec3(.4,.55,.8);
-if(y<0.)c+=smoothstep(.12,0.,abs(u.x-.14+.02*sin(y*90.+t*2.)))*smoothstep(.45,.8,n(vec2(u.x*40.,y*160.+t*3.)))*vec3(.5,.65,.85);
-vec2 d2=vec2(u.x*90.+u.y*14.,u.y*6.+t*7.);c+=step(.93,h(floor(vec2(d2.x,d2.y))))*smoothstep(.45,.5,fract(d2.x))*smoothstep(.6,.5,fract(d2.x))*fract(d2.y)*.22;
-gl_FragColor=vec4(c,1.);}`]].forEach(([type,src])=>{const s=G.createShader(type);G.shaderSource(s,src);G.compileShader(s);G.attachShader(p,s)});
-  G.linkProgram(p);G.useProgram(p);
-  G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),G.STATIC_DRAW);
-  G.enableVertexAttribArray(0);G.vertexAttribPointer(0,2,G.FLOAT,false,0,0);
-  const U=k=>G.getUniformLocation(p,k),R=U('r'),T=U('t'),F=U('f');
-  (function draw(ms){
-    const w=innerWidth,ht=innerHeight;if(c.width!==w){c.width=w}if(c.height!==ht){c.height=ht}
-    G.viewport(0,0,w,ht);G.uniform2f(R,w,ht);G.uniform1f(T,(ms||0)/1000);G.uniform1f(F,flash);G.drawArrays(G.TRIANGLES,0,3);
-    flash*=.9;requestAnimationFrame(draw);
-  })();
-}
-sea();
-
-function cell(v){
-  const d=document.createElement('div');d.className='cell';
-  if(typeof v==='number'){d.textContent=SYM[v];d.style.cssText=`font-size:0;background:url("${GEMS[v]}") center/contain no-repeat,linear-gradient(#10202c,#03090f)`}else{d.classList.add('wild');d.textContent=v.w}
-  return d;
-}
-const reels=(makeGems(),[...Array(5)]).map(()=>{
-  const r=document.createElement('div');r.className='reel';
-  const s=document.createElement('div');r.append(s);$('reels').append(r);
-  for(let i=0;i<3;i++)s.append(cell(rnd(6)));
-  return s;
-});
-
-// Вращение: новые символы сверху, старые снизу, лента едет вниз
-async function spinReel(s,i){
-  const h=s.firstChild.offsetHeight;
-  const old=[...s.children].map(c=>{c.classList.remove('hit');return c});
-  const next=[...Array(15+i*4)].map(()=>cell(rnd(6)));
-  s.replaceChildren(...next,...old);
-  const from=-next.length*h;
-  await s.animate([
-    {transform:`translateY(${from}px)`},
-    {transform:'translateY(14px)',offset:.9},
-    {transform:'translateY(0)'}
-  ],{duration:1000+i*250,easing:'cubic-bezier(.3,.1,.3,1)'}).finished;
-  s.replaceChildren(...next.slice(0,3));
-  noise(.18,220,.9);noise(.04,3000,.25,0,'highpass');
-}
-
-// Молния: делим отрезок пополам и сдвигаем середину случайно
-function path(x1,y1,x2,y2,off,out){
-  if(off<4){out.push([x2,y2]);return}
-  const mx=(x1+x2)/2+(Math.random()-.5)*off,my=(y1+y2)/2+(Math.random()-.5)*off/2;
-  path(x1,y1,mx,my,off/2,out);path(mx,my,x2,y2,off/2,out);
-}
-async function bolt(x,y){
-  const d=devicePixelRatio||1;
-  cv.width=innerWidth*d;cv.height=innerHeight*d;g.scale(d,d);
-  const sx=rnd(innerWidth);
-  thunder();flash=1;
-  const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
-  for(let f=0;f<6;f++){
-    g.clearRect(0,0,innerWidth,innerHeight);
-    g.fillStyle=`rgba(180,240,255,${f%2?0:.18})`;g.fillRect(0,0,innerWidth,innerHeight);
-    const p=[[sx,0]];path(sx,0,x,y,120,p);
-    g.beginPath();p.forEach(([a,b])=>g.lineTo(a,b));
-    g.shadowColor='#4cf';g.shadowBlur=20;
-    g.strokeStyle='#4cf';g.lineWidth=6;g.stroke();
-    g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
-    await sleep(50);
-  }
-  g.clearRect(0,0,innerWidth,innerHeight);
-}
-
-async function storm(){
-  $('reels').classList.add('dim');$('msg').textContent='Буря!';
-  const picks=new Set();while(picks.size<5)picks.add(rnd(15));
-  for(const n of picks){
-    const s=reels[n%5],old=s.children[n/5|0],b=old.getBoundingClientRect();
-    await bolt(b.x+b.width/2,b.y+b.height/2);
-    const w=cell({w:'x'+(2+rnd(2))+' WILD'});w.classList.add('hit');old.replaceWith(w);
-  }
-  await sleep(500);
-}
-
-// Выигрыш: 3+ одинаковых в ряду слева направо, WILD заменяет любой
-function score(){
-  let total=0;
-  for(let row=0;row<3;row++){
-    const line=reels.map(s=>s.children[row]);
-    let sym=null,len=0,mult=1;
-    for(const c of line){
-      const wild=c.classList.contains('wild');
-      if(!wild){if(sym&&c.textContent!==sym)break;sym=c.textContent}
-      else mult=Math.max(mult,+c.textContent[1]);
-      len++;
-    }
-    if(len>=3){total+=(len-2)*6*mult;line.slice(0,len).forEach(c=>c.classList.add('hit'))}
-  }
-  return total;
-}
-
-$('spin').onclick=async()=>{
-  ac=ac||new AudioContext();$('big').textContent='';tone(330,0);
-  if(bal<8)bal=200;
-  $('spin').disabled=true;$('reels').classList.remove('dim');
-  bal-=8;$('bal').textContent=bal;$('msg').textContent='Удачи!';
-  for(let k=0;k<16;k++)noise(.025,1800,.2,k*.07,'bandpass');
-  await Promise.all(reels.map(spinReel));
-  if(++spins%3===0)await storm();
-  const win=score();bal+=win;
-  $('reels').classList.toggle('dim',win>0);
-  $('bal').textContent=bal;
-  $('msg').textContent=win?'+'+win:'Ещё раз!';
-  if(win){
-    [523,659,784,1047].forEach((f,i)=>tone(f,i*.12));
-    for(let i=1;i<=20;i++){$('big').textContent='+'+Math.round(win*i/20);await sleep(40)}
-    await sleep(700);$('big').textContent='';
-  }
-  $('spin').disabled=false;
-};
+function renderGifts(){ $('gifts').innerHTML=GIFTS.map(g=>`<div class="gift"><span class="emoji">${g.e}</span><span class="name">${g.n}</span><span style="color:#ffd76a;font-size:11px">${g.v} 🪙</span></div>`).join(''); }
+function renderBets(){ $('bets').innerHTML=[5,10,20,50,100].map(b=>`<button class="${b===bet?'on':''}" onclick="setBet(${b})">${b}</button>`).join(''); }
+function setBet(v){ tick(); bet=v; renderBets(); updateInfo(); }
+function updateInfo(txt){ $('info').innerText=txt||`Баланс: ${bal} • Ставка: ${bet} • Жми СТАРТ`; }
+function cell(v){ let d=document.createElement('div'); d.className='cell'; if(v==='WILD'){d.textContent='WILD';d.style.fontSize='14px';d.style.fontWeight='900';d.style.color='#ffd700';d.dataset.wild='1';} else{d.textContent=SYM[v];d.dataset.idx=v;} return d; }
+const reels=[...Array(5)].map(()=>{ let r=document.createElement('div'); r.className='reel'; let s=document.createElement('div'); r.append(s); $('reels').append(r); for(let i=0;i<3;i++) s.append(cell(rnd(8))); return s; });
+async function spinReel(s,i){ let h=64; let next=[...Array(14+i*3)].map(()=>Math.random()<0.08?'WILD':rnd(8)); let els=next.map(v=>cell(v)); let old=[...s.children]; s.replaceChildren(...els,...old); let from=-els.length*h; await s.animate([{transform:`translateY(${from}px)`},{transform:'translateY(12px)',offset:.92},{transform:'translateY(0)'}],{duration:900+i*220,easing:'cubic-bezier(.3,.1,.3,1)'}).finished; s.replaceChildren(...els.slice(0,3)); sndStop(); }
+function score(){ let total=0,gift=null; for(let row=0;row<3;row++){ let line=reels.map(s=>s.children[row]); let sym=null,len=0; for(let c of line){ if(c.dataset.wild){len++;continue;} if(sym===null) sym=c.dataset.idx; if(c.dataset.idx!==sym) break; len++; } if(len>=3){ let mult=len===3?2:len===4?6:20; if(sym==='0'&&len>=4) mult*=3; total+=bet*mult; line.slice(0,len).forEach(c=>c.classList.add('hit')); if(mult>=6) gift=GIFTS[Math.min(GIFTS.length-1,Math.floor(mult/5))]; } } return {total,gift}; }
+async function doSpin(){ if(bal<bet){bal=1000;updateInfo('Баланс пополнен до 1000 для демо');} bal-=bet; updateInfo(); $('spin').disabled=true; sndSpin(); $('reels').classList.remove('dim'); await Promise.all(reels.map(spinReel)); let {total,gift}=score(); bal+=total; $('reels').classList.toggle('dim',total>0); if(total>0){ sndWin(); setTimeout(sndCoin,300); $('pop').innerHTML=`<div>🎉 +${total} 🪙</div>`+(gift?`<div style="font-size:28px">${gift.e} ${gift.n}!</div>`:''); updateInfo(`ВЫИГРЫШ +${total} • Баланс: ${bal} ${gift?'• Подарок: '+gift.n:''}`); setTimeout(()=>$('pop').innerHTML='',1800); } else { updateInfo(`Мимо... Баланс: ${bal}`); } $('spin').disabled=false; }
+$('spin').onclick=doSpin;
+$('auto').onclick=()=>{ auto=!auto; $('auto').classList.toggle('on',auto); if(auto){autoTimer=setInterval(()=>{if(!$('spin').disabled) doSpin();},1400);} else clearInterval(autoTimer); };
+$('snd').onclick=()=>{ soundOn=!soundOn; $('snd').innerText=soundOn?'🔊 Звук: ВКЛ':'🔇 Звук: ВЫКЛ'; $('snd').classList.toggle('on',soundOn); if(soundOn) tick(); };
+$('musicBtn').onclick=()=>{ musicOn=!musicOn; $('musicBtn').innerText=musicOn?'🎵 Музыка: ВКЛ':'🎵 Музыка: ВЫКЛ'; $('musicBtn').classList.toggle('on',musicOn); musicOn?playMusic():stopMusic(); };
+$('buy').onclick=()=>{ bal+=1000; updateInfo(`Куплено +1000 • Баланс: ${bal}`); sndCoin(); };
+renderGifts(); renderBets(); updateInfo();
 </script>
 </body>
- </html>
- 
+</html>
