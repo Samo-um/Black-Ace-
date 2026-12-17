@@ -1,131 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BLACK ACE - Aurum Royale</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101b18">
+<title>Mini Games</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;color:#f6e7b8;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;text-align:center;background:#050505}
-main{max-width:430px;margin:auto;padding:10px}
-.sub{font-size:22px;letter-spacing:6px;color:#c9a6ff;text-shadow:0 0 14px #8a4bff}
-h1{margin:2px 0;font-size:32px;letter-spacing:3px;background:linear-gradient(100deg,#8a6116 20%,#fff3bd 50%,#8a6116 80%) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-@keyframes shine{to{background-position:-200%}}
-.panel{border:1px solid #d4a63f88;border-radius:16px;background:#0c0b0acc;margin:8px 0;padding:8px}
-.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
-button{font:inherit;color:#f6e7b8;background:#14110b;border:1px solid #d4a63f88;border-radius:20px;padding:7px 13px;cursor:pointer}
-.on{background:linear-gradient(#ffe9a0,#b98620);color:#140d00}
-.gift{width:72px;border-radius:14px;border:1px solid #d4a63f66;background:radial-gradient(circle at 50% 35%,#3a3a40,#0b0b0d 75%);padding:8px 4px;animation:float 3s ease-in-out infinite}
-.gift .emoji{font-size:34px;display:block}.gift .name{font-size:12px;display:block;margin-top:4px}
-@keyframes float{50%{transform:translateY(-6px)}}
-#reels{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
-.reel{height:192px;overflow:hidden}
-.cell{height:64px;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle,#2b2b30,#0a0a0c 75%);border-radius:10px;box-shadow:inset 0 0 0 1px #d4a63f33}
-.dim .cell:not(.hit){opacity:.25}
-.hit{animation:hit .7s ease-in-out infinite alternate}
-@keyframes hit{to{transform:scale(1.15);filter:drop-shadow(0 0 12px #ffd76a)}}
-#spin{width:100%;font-size:26px;letter-spacing:4px;padding:12px;border-radius:40px}
-#spin:disabled{opacity:.5}
-#pop{position:fixed;inset:25% 0 auto;z-index:3;pointer-events:none;font-size:46px;text-shadow:0 0 30px #fb0}
-#pop>*{animation:enter 1.2s cubic-bezier(.2,1.4,.3,1)}
-@keyframes enter{from{transform:scale(0) rotate(-200deg);opacity:0}}
+:root{--bg:#0b1412;--panel:#14231f;--panel2:#1b3029;--green:#32d39a;--mint:#a3f4d5;--text:#f4fff9;--muted:#91a99e;--gold:#ffd36b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#21483a 0%,#101d19 48%,#0b1412 100%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:12px 2px 14px}
+.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#2c8769,#163e32);display:grid;place-items:center;font-size:23px;overflow:hidden;border:1px solid #ffffff20;animation:float 3s ease-in-out infinite}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@keyframes float{50%{transform:translateY(-3px) rotate(3deg)}}
+.user{min-width:0;flex:1}.user b{display:block;font-size:14px}.user small{color:var(--muted);font-size:11px}
+.balance{border:1px solid #ffffff16;background:#20372f;border-radius:14px;padding:9px 12px;font-weight:800;color:var(--mint);white-space:nowrap}
+#view{flex:1;overflow:auto;padding:2px 0 16px;scrollbar-width:none}#view::-webkit-scrollbar{display:none}
+.hero{background:linear-gradient(135deg,#1d6048,#17382e 60%,#1a2b26);border:1px solid #70e7b533;border-radius:24px;padding:18px;position:relative;overflow:hidden;margin-bottom:17px}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-65px;top:-75px;background:#5ce7ae20;filter:blur(2px)}
+.eyebrow{font-size:10px;letter-spacing:1.6px;color:#b6f4d9;font-weight:800}
+.hero h1{font-size:25px;line-height:1.1;margin:8px 0}.hero p{font-size:12px;color:#c3dfd2;margin:0;max-width:250px;line-height:1.5}
+.hero .orb{position:absolute;right:16px;bottom:14px;font-size:65px;filter:drop-shadow(0 10px 15px #0007);animation:float 3s ease-in-out infinite}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.section-title b{font-size:15px}.section-title small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{min-height:145px;border-radius:20px;padding:14px;background:linear-gradient(145deg,#1c3029,#14221e);border:1px solid #ffffff12;text-align:left;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .15s,border-color .2s}
+.game:active,.action:active,.nav button:active{transform:scale(.97)}
+.game .emoji{font-size:36px;filter:drop-shadow(0 5px 8px #0006);animation:float 3.8s ease-in-out infinite}
+.game b{font-size:13px}.game small{font-size:10px;color:var(--muted);font-weight:500}
+.pill{display:inline-flex;padding:5px 8px;border-radius:8px;background:#32d39a18;color:var(--mint);font-size:9px;font-weight:800;margin-top:8px}
+.panel{background:var(--panel);border:1px solid #ffffff12;border-radius:20px;padding:15px;margin-bottom:11px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff0d}.row:last-child{border:0;padding-bottom:0}.row:first-child{padding-top:0}
+.row .ico{width:42px;height:42px;border-radius:14px;background:#ffffff0b;display:grid;place-items:center;font-size:23px}
+.row .grow{flex:1;min-width:0}.row b{font-size:13px}.row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.action{background:linear-gradient(135deg,#43e0a5,#20ae7d);color:#08251a;font-weight:900;padding:11px 14px;border-radius:13px;font-size:12px;transition:transform .15s}
+.action.secondary{background:#29453a;color:var(--mint);border:1px solid #5ce7ae22}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 0 calc(9px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1412 20%)}
+.nav button{background:#15231f;color:#90a99e;border-radius:14px;padding:9px 2px;font-size:10px;font-weight:700;display:flex;flex-direction:column;gap:4px;align-items:center}
+.nav button span{font-size:18px}.nav button.active{background:#1d4b39;color:#a8f4d6;box-shadow:inset 0 0 0 1px #54dca433}
+.back{background:#20372f;border-radius:12px;padding:9px 12px;color:var(--mint);font-size:12px;font-weight:800;margin-bottom:14px}
+.playbox{background:linear-gradient(145deg,#1b3d30,#14251f);border:1px solid #ffffff16;border-radius:22px;padding:18px;text-align:center;margin:10px 0}
+.big{font-size:56px;margin:12px 0}.score{font-size:28px;font-weight:900;color:var(--mint)}.muted{color:var(--muted);font-size:11px;line-height:1.5}
+.tap-target{width:142px;height:142px;border-radius:50%;margin:16px auto;background:radial-gradient(circle at 35% 30%,#b5ffe1,#31c98e 55%,#16704d);box-shadow:0 12px 35px #19c88835,inset 0 -8px 15px #06472e55;font-size:52px;display:grid;place-items:center;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 14px 45px #19c88855}}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}.tile{aspect-ratio:1;border-radius:14px;background:#244438;font-size:26px;display:grid;place-items:center;border:1px solid #ffffff12}.tile.open{background:#356e55}.tile.done{opacity:.35}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.item{background:#192b24;border-radius:17px;padding:14px;text-align:center;border:1px solid #ffffff12}.item .emoji{font-size:34px}.item b{display:block;font-size:12px;margin:7px}.item small{display:block;color:var(--mint);margin-bottom:9px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#eafff5;color:#09251a;border-radius:13px;padding:11px 16px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+input{background:#0e1915;color:white;border:1px solid #ffffff20;border-radius:12px;padding:12px;width:100%;font:inherit}
+@media(min-height:780px){.hero{padding:21px}.game{min-height:158px}}
 </style>
 </head>
 <body>
-<main>
-<div class="row"><button id="buy">⭐ Купить 1000 монет</button><button>💎 Кошелек TON</button></div>
-<div class="row" id="gifts"></div>
-<h1>BLACK ACE</h1>
-<div class="sub">✦ Aurum Royale ✦</div>
-<div class="panel"><div id="reels"></div></div>
-<div class="panel" id="info">Баланс: 1000 • Ставка: 10 • Жми СТАРТ</div>
-<div class="row" id="bets"></div>
-<button id="spin" class="on">СТАРТ</button>
-<div class="row"><button id="auto">Авто</button><button id="snd" class="on">🔊 Звук: ВКЛ</button><button id="musicBtn" class="on">🎵 Музыка: ВКЛ</button></div>
-<div class="panel" style="font-size:13px">Только виртуальные очки • Музыка играет в фоне, прокрутка - с трещеткой</div>
-</main>
-<div id="pop"></div>
-
+<div id="app">
+<header>
+ <div class="avatar" id="avatar">🦠</div>
+ <div class="user"><b id="username">Игрок</b><small>Добро пожаловать в Mini Games</small></div>
+ <div class="balance">✦ <span id="points">0</span></div>
+</header>
+<main id="view"></main>
+<nav class="nav">
+ <button class="active" data-page="home"><span>⌂</span>Главная</button>
+ <button data-page="games"><span>🎮</span>Игры</button>
+ <button data-page="shop"><span>🛍️</span>Магазин</button>
+ <button data-page="profile"><span>◉</span>Профиль</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-let tg=window.Telegram?.WebApp; if(tg) tg.expand();
-
-// ============ 1. ТВОЯ МУЗЫКА ============
-// ВАРИАНТ А - если у тебя есть файл music.mp3 рядом с index.html, он заиграет сам
-// ВАРИАНТ Б - если у тебя есть твой SPIN='...', вставь его вместо ПУСТО, в кавычки ниже
-const MUSIC_B64 = ""; // <-- сюда вставь твой SPIN без кавычек, если есть
-let musicAudio = null;
-let musicOn = true;
-let soundOn = true;
-let ac = null;
-
-function getMusic(){
-  if(!musicAudio){
-    if(MUSIC_B64){
-      musicAudio = new Audio('data:audio/mpeg;base64,' + MUSIC_B64);
-    } else {
-      musicAudio = new Audio('music.mp3');
-    }
-    musicAudio.loop = true;
-    musicAudio.volume = 0.35;
-  }
-  return musicAudio;
-}
-function playMusic(){
-  if(!musicOn) return;
-  try{ getMusic().play().catch(()=>{}); }catch(e){}
-}
-function stopMusic(){ try{ getMusic().pause(); }catch(e){} }
-
-// ============ 2. ЗВУК ПРОКРУТА КАК НА ВИДЕО ============
-function ensureAudio(){
-  if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
-  if(ac && ac.state==='suspended') ac.resume();
-}
-function tick(){
-  if(!soundOn) return; ensureAudio(); if(!ac) return;
-  // короткий щелчок барабана - как трещетка в слотах
-  let t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
-  o.type='square'; o.frequency.setValueAtTime(1200+Math.random()*600, t);
-  f.type='bandpass'; f.frequency.value=2000; f.Q.value=4;
-  g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.05);
-  o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.06);
-}
-function sndSpin(){
-  if(!soundOn) return;
-  // трещетка на всю прокрутку
-  for(let i=0;i<18;i++) setTimeout(tick, i*75);
-}
-function sndStop(){ if(!soundOn) return; ensureAudio(); if(!ac) return; let t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.setValueAtTime(600,t); o.frequency.exponentialRampToValueAtTime(300,t+0.15); g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.2); }
-function sndCoin(){ if(!soundOn) return; ensureAudio(); if(!ac) return; [1800,2400].forEach((fr,i)=>{ let t=ac.currentTime+i*0.08, o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=fr; g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.16); }); }
-function sndWin(){ if(!soundOn) return; [523,659,784,1046].forEach((f,i)=>{ setTimeout(()=>{ ensureAudio(); if(!ac) return; let t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.1,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.26); }, i*120); }); }
-
-// запуск музыки при первом тапе - Телеграм требует тап
-document.addEventListener('click', ()=>{ ensureAudio(); playMusic(); }, {once:true});
-document.addEventListener('touchstart', ()=>{ ensureAudio(); playMusic(); }, {once:true});
-
-// ============ 3. ИГРА - НЕ ТРОГАЛ ============
-const SYM=['7️⃣','💎','👑','🔔','🍇','🍒','⭐','🃏'];
-const GIFTS=[{e:'🧸',n:'Мишка',v:50},{e:'🌹',n:'Роза',v:100},{e:'💍',n:'Кольцо',v:250},{e:'⌚',n:'Часы',v:500},{e:'🚗',n:'Машина',v:1000}];
-let bal=1000, bet=10, auto=false, autoTimer=null;
-const $=id=>document.getElementById(id);
-const rnd=n=>Math.random()*n|0;
-function renderGifts(){ $('gifts').innerHTML=GIFTS.map(g=>`<div class="gift"><span class="emoji">${g.e}</span><span class="name">${g.n}</span><span style="color:#ffd76a;font-size:11px">${g.v} 🪙</span></div>`).join(''); }
-function renderBets(){ $('bets').innerHTML=[5,10,20,50,100].map(b=>`<button class="${b===bet?'on':''}" onclick="setBet(${b})">${b}</button>`).join(''); }
-function setBet(v){ tick(); bet=v; renderBets(); updateInfo(); }
-function updateInfo(txt){ $('info').innerText=txt||`Баланс: ${bal} • Ставка: ${bet} • Жми СТАРТ`; }
-function cell(v){ let d=document.createElement('div'); d.className='cell'; if(v==='WILD'){d.textContent='WILD';d.style.fontSize='14px';d.style.fontWeight='900';d.style.color='#ffd700';d.dataset.wild='1';} else{d.textContent=SYM[v];d.dataset.idx=v;} return d; }
-const reels=[...Array(5)].map(()=>{ let r=document.createElement('div'); r.className='reel'; let s=document.createElement('div'); r.append(s); $('reels').append(r); for(let i=0;i<3;i++) s.append(cell(rnd(8))); return s; });
-async function spinReel(s,i){ let h=64; let next=[...Array(14+i*3)].map(()=>Math.random()<0.08?'WILD':rnd(8)); let els=next.map(v=>cell(v)); let old=[...s.children]; s.replaceChildren(...els,...old); let from=-els.length*h; await s.animate([{transform:`translateY(${from}px)`},{transform:'translateY(12px)',offset:.92},{transform:'translateY(0)'}],{duration:900+i*220,easing:'cubic-bezier(.3,.1,.3,1)'}).finished; s.replaceChildren(...els.slice(0,3)); sndStop(); }
-function score(){ let total=0,gift=null; for(let row=0;row<3;row++){ let line=reels.map(s=>s.children[row]); let sym=null,len=0; for(let c of line){ if(c.dataset.wild){len++;continue;} if(sym===null) sym=c.dataset.idx; if(c.dataset.idx!==sym) break; len++; } if(len>=3){ let mult=len===3?2:len===4?6:20; if(sym==='0'&&len>=4) mult*=3; total+=bet*mult; line.slice(0,len).forEach(c=>c.classList.add('hit')); if(mult>=6) gift=GIFTS[Math.min(GIFTS.length-1,Math.floor(mult/5))]; } } return {total,gift}; }
-async function doSpin(){ if(bal<bet){bal=1000;updateInfo('Баланс пополнен до 1000 для демо');} bal-=bet; updateInfo(); $('spin').disabled=true; sndSpin(); $('reels').classList.remove('dim'); await Promise.all(reels.map(spinReel)); let {total,gift}=score(); bal+=total; $('reels').classList.toggle('dim',total>0); if(total>0){ sndWin(); setTimeout(sndCoin,300); $('pop').innerHTML=`<div>🎉 +${total} 🪙</div>`+(gift?`<div style="font-size:28px">${gift.e} ${gift.n}!</div>`:''); updateInfo(`ВЫИГРЫШ +${total} • Баланс: ${bal} ${gift?'• Подарок: '+gift.n:''}`); setTimeout(()=>$('pop').innerHTML='',1800); } else { updateInfo(`Мимо... Баланс: ${bal}`); } $('spin').disabled=false; }
-$('spin').onclick=doSpin;
-$('auto').onclick=()=>{ auto=!auto; $('auto').classList.toggle('on',auto); if(auto){autoTimer=setInterval(()=>{if(!$('spin').disabled) doSpin();},1400);} else clearInterval(autoTimer); };
-$('snd').onclick=()=>{ soundOn=!soundOn; $('snd').innerText=soundOn?'🔊 Звук: ВКЛ':'🔇 Звук: ВЫКЛ'; $('snd').classList.toggle('on',soundOn); if(soundOn) tick(); };
-$('musicBtn').onclick=()=>{ musicOn=!musicOn; $('musicBtn').innerText=musicOn?'🎵 Музыка: ВКЛ':'🎵 Музыка: ВЫКЛ'; $('musicBtn').classList.toggle('on',musicOn); musicOn?playMusic():stopMusic(); };
-$('buy').onclick=()=>{ bal+=1000; updateInfo(`Куплено +1000 • Баланс: ${bal}`); sndCoin(); };
-renderGifts(); renderBets(); updateInfo();
+(()=> {
+ const $=id=>document.getElementById(id);
+ const tg=window.Telegram?.WebApp;
+ try{tg?.ready();tg?.expand();tg?.setHeaderColor?.('#101b18');tg?.setBackgroundColor?.('#0b1412')}catch(e){}
+ const user=tg?.initDataUnsafe?.user;
+ if(user){$('username').textContent=user.first_name||'Игрок';if(user.photo_url)$('avatar').innerHTML=`<img src="${user.photo_url}" alt="">`;}
+ const load=()=>{try{return JSON.parse(localStorage.getItem('mg_save')||'{}')}catch(e){return {}}};
+ let state={points:0,claimed:'',owned:[],best:0,...load()};
+ const save=()=>{localStorage.setItem('mg_save',JSON.stringify(state));$('points').textContent=state.points};
+ const toast=t=>{$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)};
+ const earn=(n,why)=>{state.points+=n;save();toast(`+${n} ✦ · ${why}`)};
+ const go=page=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));({home, games, shop, profile})[page]();$('view').scrollTop=0};
+ const home=()=>{$('view').innerHTML=`
+ <section class="hero"><div class="eyebrow">ТВОЯ ИГРОВАЯ ЗОНА</div><h1>Играй.<br>Побеждай.</h1><p>Короткие мини-игры, задания и награды за твои результаты.</p><div class="orb">🦠</div></section>
+ <div class="section-title"><b>Быстрый старт</b><small>Выбирай игру</small></div>
+ <div class="grid">
+  <button class="game" onclick="Mini.tap()"><span class="emoji">👆</span><span><b>Tap Rush</b><small>Проверь скорость</small><span class="pill">+ до 30 ✦</span></span></button>
+  <button class="game" onclick="Mini.memory()"><span class="emoji">🧠</span><span><b>Memory</b><small>Найди все пары</small><span class="pill">+ до 25 ✦</span></span></button>
+  <button class="game" onclick="Mini.reaction()"><span class="emoji">⚡</span><span><b>Reaction</b><small>Лови сигнал</small><span class="pill">+ до 15 ✦</span></span></button>
+  <button class="game" onclick="Mini.daily()"><span class="emoji">🎁</span><span><b>Ежедневный бонус</b><small>Один раз в день</small><span class="pill">+ 10 ✦</span></span></button>
+ </div>
+ <div class="section-title"><b>Твой прогресс</b><small>Сохраняется на устройстве</small></div>
+ <div class="panel"><div class="row"><div class="ico">✦</div><div class="grow"><b>${state.points} игровых очков</b><small>Зарабатывай очки в бесплатных играх</small></div></div><div class="row"><div class="ico">🏆</div><div class="grow"><b>Лучший результат Tap Rush</b><small>${state.best} нажатий</small></div></div></div>`};
+ const games=()=>{$('view').innerHTML=`<div class="section-title"><b>Все мини-игры</b><small>Без ставок и случайных платежей</small></div><div class="grid">
+ <button class="game" onclick="Mini.tap()"><span class="emoji">👆</span><span><b>Tap Rush</b><small>10 секунд на скорость</small></span></button>
+ <button class="game" onclick="Mini.memory()"><span class="emoji">🧠</span><span><b>Memory</b><small>Запоминай и находи пары</small></span></button>
+ <button class="game" onclick="Mini.reaction()"><span class="emoji">⚡</span><span><b>Reaction</b><small>Проверь реакцию</small></span></button>
+ </div><div class="section-title"><b>Бонус</b></div><div class="panel"><div class="row"><div class="ico">🎁</div><div class="grow"><b>Ежедневная награда</b><small>Забирай 10 очков каждый день</small></div><button class="action" onclick="Mini.daily()">Забрать</button></div></div>`};
+ const shop=()=>{$('view').innerHTML=`<div class="section-title"><b>Магазин</b><small>Только за игровые очки</small></div><div class="shopgrid">
+ ${[['🪴','Зелёный стиль',30],['💠','Неоновый стиль',50],['🐸','Аватар Лягушка',80],['👑','Корона профиля',120]].map(([e,n,p],i)=>`<div class="item"><div class="emoji">${e}</div><b>${n}</b><small>✦ ${p}</small><button class="action secondary" onclick="Mini.buy(${i},${p})">${state.owned.includes(i)?'Куплено':'Купить'}</button></div>`).join('')}
+ </div><div class="panel" style="margin-top:12px"><b style="font-size:13px">Telegram Stars</b><p class="muted">Реальные платежи Stars здесь пока не подключены. Этот HTML не списывает Stars и не имитирует оплату. Для настоящих покупок нужен Telegram-бот и серверная проверка платежа.</p></div>`};
+ const profile=()=>{$('view').innerHTML=`<div class="section-title"><b>Профиль игрока</b></div><div class="panel" style="text-align:center;padding:24px"><div class="avatar" style="width:76px;height:76px;margin:auto;font-size:40px">${user?.photo_url?`<img src="${user.photo_url}">`:'🦠'}</div><h2 style="font-size:20px;margin:12px 0 4px">${user?.first_name||'Игрок'}</h2><div class="muted">${user?.username?'@'+user.username:'Mini Games member'}</div><div class="score" style="margin-top:18px">${state.points} ✦</div><div class="muted">Игровые очки</div></div><div class="panel"><div class="row"><div class="ico">🏆</div><div class="grow"><b>Лучший Tap Rush</b><small>${state.best} нажатий</small></div></div><div class="row"><div class="ico">🎨</div><div class="grow"><b>Предметы</b><small>${state.owned.length} открыто</small></div></div><div class="row"><div class="ico">💾</div><div class="grow"><b>Сохранение</b><small>Прогресс хранится в браузере этого устройства</small></div></div></div><button class="action secondary" style="width:100%" onclick="if(confirm('Сбросить весь прогресс?')){localStorage.removeItem('mg_save');location.reload()}">Сбросить прогресс</button>`};
+ const back=()=>`<button class="back" onclick="Mini.home()">← Назад</button>`;
+ const tap=()=>{$('view').innerHTML=back()+`<div class="playbox"><div class="eyebrow">TAP RUSH</div><h2>Нажми как можно больше!</h2><div class="score" id="tscore">0</div><div class="muted" id="ttime">Нажми «Старт», чтобы начать</div><button class="action" id="tstart">Старт</button><button class="tap-target" id="target" disabled>👆</button><div class="muted">За результат начисляются игровые очки.</div></div>`;let count=0,active=false,timer;const target=$('target');$('tstart').onclick=()=>{if(active)return;count=0;active=true;$('tscore').textContent='0';let left=10;$('ttime').textContent='Осталось: '+left+' сек.';$('tstart').disabled=true;target.disabled=false;timer=setInterval(()=>{left--;$('ttime').textContent='Осталось: '+left+' сек.';if(left<=0){clearInterval(timer);active=false;target.disabled=true;$('tstart').disabled=false;let reward=Math.min(30,Math.floor(count/2));if(count>state.best)state.best=count;save();earn(reward,'Tap Rush');$('ttime').textContent=`Готово! ${count} нажатий · награда ${reward} ✦`}},1000)};target.onclick=()=>{if(active){count++;$('tscore').textContent=count}}};
+ const memory=()=>{$('view').innerHTML=back()+`<div class="playbox"><div class="eyebrow">MEMORY</div><h2>Найди одинаковые пары</h2><div class="muted" id="mstatus">Открой две карточки</div><div class="memory" id="board"></div></div>`;let vals=['🍀','🦠','⭐','💎','🍋','🐸','🌙','🎮'];let deck=[...vals,...vals].sort(()=>Math.random()-.5),first=null,lock=false,found=0,moves=0;const board=$('board');deck.forEach((v,i)=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.onclick=()=>{if(lock||b.classList.contains('done')||b.classList.contains('open'))return;b.textContent=v;b.classList.add('open');if(first===null){first={b,v};return}moves++;if(first.v===v){first.b.classList.add('done');b.classList.add('done');first=null;found++;$('mstatus').textContent=`Пары: ${found}/8 · Ходы: ${moves}`;if(found===8){let reward=Math.max(5,25-Math.floor(moves/2));earn(reward,'Memory');$('mstatus').textContent=`Победа за ${moves} ходов!`}}else{lock=true;let old=first;first=null;setTimeout(()=>{old.b.textContent='?';b.textContent='?';old.b.classList.remove('open');b.classList.remove('open');lock=false},650)}};board.appendChild(b)})};
+ const reaction=()=>{$('view').innerHTML=back()+`<div class="playbox"><div class="eyebrow">REACTION</div><h2>Проверь реакцию</h2><div class="big" id="rvisual">⏳</div><div class="muted" id="rtext">Нажми старт и жди зелёный сигнал</div><button class="action" id="rstart">Старт</button></div>`;let phase='idle',start=0,timeout;const btn=$('rstart');btn.onclick=()=>{if(phase==='wait'){clearTimeout(timeout);phase='early';$('rvisual').textContent='⏱️';$('rtext').textContent='Слишком рано! Попробуй ещё раз.';btn.textContent='Повторить';return}if(phase==='go'){let ms=Date.now()-start;let reward=ms<250?15:ms<400?10:5;phase='done';$('rvisual').textContent='⚡';$('rtext').textContent=`Твоя реакция: ${ms} мс`;earn(reward,'Reaction');btn.textContent='Ещё раз';return}phase='wait';$('rvisual').textContent='🔴';$('rtext').textContent='Жди зелёный...';btn.textContent='Жду';timeout=setTimeout(()=>{if(phase==='wait'){phase='go';start=Date.now();$('rvisual').textContent='🟢';$('rtext').textContent='ЖМИ!'}},1200+Math.random()*2200)}};
+ const daily=()=>{let today=new Date().toISOString().slice(0,10);if(state.claimed===today){toast('Бонус уже получен сегодня');return}state.claimed=today;earn(10,'Ежедневный бонус')};
+ const buy=(i,cost)=>{if(state.owned.includes(i)){toast('Уже куплено');return}if(state.points<cost){toast('Недостаточно очков');return}state.points-=cost;state.owned.push(i);save();toast('Предмет куплен!');shop()};
+ window.Mini={home:()=>go('home'),tap,memory,reaction,daily,buy};
+ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+ save();home();
+})();
 </script>
-</body>
-</html>
+</body></html>
